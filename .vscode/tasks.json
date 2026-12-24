@@ -1,0 +1,41 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "啟動學術卡片維護中心 (Streamlit Card Hub)",
+      "type": "process",
+      "command": "C:\\Users\\user\\.venvs\\thesis_env\\Scripts\\python.exe",
+      "args": [
+        "-B",
+        "-m",
+        "streamlit",
+        "run",
+        "skills/academic_reading_card/scripts/card_hub_app.py"
+      ],
+      "windows": {
+        "command": "C:\\Users\\user\\.venvs\\thesis_env\\Scripts\\python.exe"
+      },
+      "osx": {
+        "command": "${env:HOME}/.venvs/thesis_env/bin/python"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONUTF8": "1"
+        }
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated"
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    }
+  ]
+}

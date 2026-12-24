@@ -1,0 +1,107 @@
+{
+  "sequence_id": "01",
+  "candidate_file": "candidate_papers_01.md",
+  "query": "(Mukbang OR Social Eating OR ASMR) AND (Parasocial OR Compensatory OR Companionship OR Alone Together OR Uses and Gratifications)",
+  "last_updated": "2026-10-08 15:24:19",
+  "summary": {
+    "total_candidates": 10,
+    "total_included": 10,
+    "oa_downloaded": 0,
+    "subscription_provided": 0,
+    "subscription_pending": 10
+  },
+  "oa_downloaded_papers": [],
+  "subscription_provided_papers": [],
+  "subscription_pending_papers": [
+    {
+      "index": 1,
+      "title": "What is XR? Towards a Framework for Augmented and Virtual Reality",
+      "first_author": "Rauschnabel",
+      "year": 2022,
+      "source": "Computers in Human Behavior",
+      "doi": "https://doi.org/10.1016/j.chb.2022.107289",
+      "suggested_filename": "2022_Rauschnabel_What_is_XR__Towards_a_Framework_for.pdf"
+    },
+    {
+      "index": 2,
+      "title": "Metaverse marketing: How the metaverse will shape the future of consumer research and practice",
+      "first_author": "Dwivedi",
+      "year": 2022,
+      "source": "Psychology and Marketing",
+      "doi": "https://doi.org/10.1002/mar.21767",
+      "suggested_filename": "2022_Dwivedi_Metaverse_marketing__How_the_metave.pdf"
+    },
+    {
+      "index": 3,
+      "title": "The i-frame and the s-frame: How focusing on individual-level solutions has led behavioral public policy astray",
+      "first_author": "Chater",
+      "year": 2022,
+      "source": "Behavioral and Brain Sciences",
+      "doi": "https://doi.org/10.1017/s0140525x22002023",
+      "suggested_filename": "2022_Chater_The_i-frame_and_the_s-frame__How_fo.pdf"
+    },
+    {
+      "index": 4,
+      "title": "Authentically Fake? How Consumers Respond to the Influence of Virtual Influencers",
+      "first_author": "Lou",
+      "year": 2022,
+      "source": "Journal of Advertising",
+      "doi": "https://doi.org/10.1080/00913367.2022.2149641",
+      "suggested_filename": "2022_Lou_Authentically_Fake__How_Consumers_R.pdf"
+    },
+    {
+      "index": 5,
+      "title": "My AI Friend: How Users of a Social Chatbot Understand Their Human–AI Friendship",
+      "first_author": "Brandtzæg",
+      "year": 2022,
+      "source": "Human Communication Research",
+      "doi": "https://doi.org/10.1093/hcr/hqac008",
+      "suggested_filename": "2022_Brandtzæg_My_AI_Friend__How_Users_of_a_Social.pdf"
+    },
+    {
+      "index": 6,
+      "title": "Customer engagement and social media: Revisiting the past to inform the future",
+      "first_author": "Lim",
+      "year": 2022,
+      "source": "Journal of Business Research",
+      "doi": "https://doi.org/10.1016/j.jbusres.2022.04.068",
+      "suggested_filename": "2022_Lim_Customer_engagement_and_social_medi.pdf"
+    },
+    {
+      "index": 7,
+      "title": "Social connection as a critical factor for mental and physical health: evidence, trends, challenges, and future implications",
+      "first_author": "Holt‐Lunstad",
+      "year": 2024,
+      "source": "World Psychiatry",
+      "doi": "https://doi.org/10.1002/wps.21224",
+      "suggested_filename": "2024_Holt‐Lunstad_Social_connection_as_a_critical_fac.pdf"
+    },
+    {
+      "index": 8,
+      "title": "King Alfred's West-Saxon Version of Gregory's Pastoral Care",
+      "first_author": "Sweet",
+      "year": 2023,
+      "source": "未列明期刊/研討會",
+      "doi": "https://doi.org/10.4324/9781003425137",
+      "suggested_filename": "2023_Sweet_King_Alfred's_West-Saxon_Version_of.pdf"
+    },
+    {
+      "index": 9,
+      "title": "Why do consumers buy impulsively during live streaming? A deep learning-based dual-stage SEM-ANN analysis",
+      "first_author": "Lo",
+      "year": 2022,
+      "source": "Journal of Business Research",
+      "doi": "https://doi.org/10.1016/j.jbusres.2022.04.013",
+      "suggested_filename": "2022_Lo_Why_do_consumers_buy_impulsively_du.pdf"
+    },
+    {
+      "index": 10,
+      "title": "Parasocial interactions with real and virtual influencers: The role of perceived similarity and human-likeness",
+      "first_author": "Stein",
+      "year": 2022,
+      "source": "New Media & Society",
+      "doi": "https://doi.org/10.1177/14614448221102900",
+      "suggested_filename": "2022_Stein_Parasocial_interactions_with_real_a.pdf"
+    }
+  ]
+}

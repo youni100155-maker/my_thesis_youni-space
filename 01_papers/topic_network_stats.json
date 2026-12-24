@@ -1,0 +1,817 @@
+{
+  "metadata": {
+    "total_papers": 12,
+    "total_raw_chunks": 538,
+    "valid_modeled_chunks": 436,
+    "topic_count": 5,
+    "total_network_edges": 1579,
+    "cross_paper_edges": 1285,
+    "pipeline": {
+      "dim_reduction": "UMAP (5-dim)",
+      "clustering": "Official BERTopic (UMAP + HDBSCAN + c-TF-IDF)",
+      "initial_outliers_merged": 0,
+      "c_tfidf_avg_words_A": 7442.6
+    },
+    "generated_at": "2026-11-05 23:22:27"
+  },
+  "topics": [
+    {
+      "topic_id": 0,
+      "name": "Topic 0: food / viewers / watching",
+      "short_label": "food / viewers / watching",
+      "chunk_count": 198,
+      "keywords": [
+        {
+          "term": "food",
+          "c_tfidf": 0.0851
+        },
+        {
+          "term": "viewers",
+          "c_tfidf": 0.0649
+        },
+        {
+          "term": "watching",
+          "c_tfidf": 0.0573
+        },
+        {
+          "term": "videos",
+          "c_tfidf": 0.0483
+        },
+        {
+          "term": "value",
+          "c_tfidf": 0.047
+        },
+        {
+          "term": "social",
+          "c_tfidf": 0.0413
+        },
+        {
+          "term": "live",
+          "c_tfidf": 0.039
+        },
+        {
+          "term": "streaming",
+          "c_tfidf": 0.0385
+        },
+        {
+          "term": "perceived",
+          "c_tfidf": 0.0344
+        },
+        {
+          "term": "video",
+          "c_tfidf": 0.0336
+        }
+      ],
+      "paper_coverage": 8,
+      "share_pct": 45.4,
+      "representative_chunks": [
+        {
+          "chunk_id": "2023_Lee_The_Impact_of_chunk_35",
+          "paper": "2023_Lee_The_Impact_of.md",
+          "section": "Page 10",
+          "excerpt": "Using the research model validated in Study 1, Study 2 aims to examine the effect of influencers and mukbang content on the perceived value of mukbang videos and subsequent impulse food purchase and consumption behaviours. Similar to the small-scale experiment..."
+        },
+        {
+          "chunk_id": "2023_Lee_The_Impact_of_chunk_34",
+          "paper": "2023_Lee_The_Impact_of.md",
+          "section": "Page 10",
+          "excerpt": "Study 1 demonstrated the utility of using the S-O-R model in this study to examine the affective and behavioural effects of watching mukbang videos. Viewers do not gain utilitarian, hedonic, or social value from ASMR mukbang videos, which thus have no impact o..."
+        },
+        {
+          "chunk_id": "2023_Lee_The_Impact_of_chunk_44",
+          "paper": "2023_Lee_The_Impact_of.md",
+          "section": "Page 13",
+          "excerpt": "content effect was removed from Study 3. Study 3 further evaluated the effects of influencers on consumers’ food purchasing and consumption behaviours if instant shopping is available when consumers watch the influencers eat on live streaming. Moreover, consum..."
+        }
+      ]
+    },
+    {
+      "topic_id": 1,
+      "name": "Topic 1: media / audience / digital",
+      "short_label": "media / audience / digital",
+      "chunk_count": 97,
+      "keywords": [
+        {
+          "term": "media",
+          "c_tfidf": 0.0982
+        },
+        {
+          "term": "audience",
+          "c_tfidf": 0.062
+        },
+        {
+          "term": "digital",
+          "c_tfidf": 0.0456
+        },
+        {
+          "term": "reception",
+          "c_tfidf": 0.0449
+        },
+        {
+          "term": "deep",
+          "c_tfidf": 0.0378
+        },
+        {
+          "term": "social",
+          "c_tfidf": 0.0363
+        },
+        {
+          "term": "communication",
+          "c_tfidf": 0.0353
+        },
+        {
+          "term": "deep mediatization",
+          "c_tfidf": 0.0331
+        },
+        {
+          "term": "society",
+          "c_tfidf": 0.0309
+        },
+        {
+          "term": "power",
+          "c_tfidf": 0.0272
+        }
+      ],
+      "paper_coverage": 4,
+      "share_pct": 22.2,
+      "representative_chunks": [
+        {
+          "chunk_id": "2018_Livingstone_Audiences_in_an_Age_of_Datafication_chunk_18",
+          "paper": "2018_Livingstone_Audiences_in_an_Age_of_Datafication.md",
+          "section": "Page 6",
+          "excerpt": "rooms, endless cups of tea, and knotty research ethics procedures (Livingstone 1998). The payoff was considerable, however. Considerably extending the insights of early qualitative research, a transformative picture emerged of an active audience, an interpreta..."
+        },
+        {
+          "chunk_id": "2018_Schrøder_Audience_Reception_Research_in_a_Po.pdf_chunk_18",
+          "paper": "2018_Schrøder_Audience_Reception_Research_in_a_Po.pdf.md",
+          "section": "Page 13",
+          "excerpt": "In this pursuit, they are struggling with some of the same conceptual problems that faced 1970s reception research, notably the power of the mass media’s preferred meanings: In the digital environment this is being translated into “the risk of oversimplifying,..."
+        },
+        {
+          "chunk_id": "2018_Schrøder_Audience_Reception_Research_in_a_Po.pdf_chunk_13",
+          "paper": "2018_Schrøder_Audience_Reception_Research_in_a_Po.pdf.md",
+          "section": "Page 9",
+          "excerpt": "Research, populated by early-career scholars in audience and reception research, whose impressive final report (Das & Ytre-Arne 2018) has combined, on behalf of audience research, both hindsight and foresight endeavors, which map the past achievements as well ..."
+        }
+      ]
+    },
+    {
+      "topic_id": 2,
+      "name": "Topic 2: performance / live / music",
+      "short_label": "performance / live / music",
+      "chunk_count": 90,
+      "keywords": [
+        {
+          "term": "performance",
+          "c_tfidf": 0.1505
+        },
+        {
+          "term": "live",
+          "c_tfidf": 0.1129
+        },
+        {
+          "term": "music",
+          "c_tfidf": 0.0805
+        },
+        {
+          "term": "cultural",
+          "c_tfidf": 0.0538
+        },
+        {
+          "term": "mediatized",
+          "c_tfidf": 0.0522
+        },
+        {
+          "term": "york",
+          "c_tfidf": 0.0499
+        },
+        {
+          "term": "eds",
+          "c_tfidf": 0.0456
+        },
+        {
+          "term": "routledge",
+          "c_tfidf": 0.0397
+        },
+        {
+          "term": "chapter",
+          "c_tfidf": 0.0379
+        },
+        {
+          "term": "culture",
+          "c_tfidf": 0.0373
+        }
+      ],
+      "paper_coverage": 3,
+      "share_pct": 20.6,
+      "representative_chunks": [
+        {
+          "chunk_id": "2008_Auslander_Liveness.pdf_chunk_58",
+          "paper": "2008_Auslander_Liveness.pdf.md",
+          "section": "Page 30",
+          "excerpt": "Nedelkopoulo, Eirini (2017) Reconsidering liveness in the age of digital implication, in Experiencing Liveness in Contemporary Performance: Interdisciplinary Perspectives, Matthew Reason and Anja Mølle Lindelof (eds), Abingdon and NewYork: Routledge, pp. 215–2..."
+        },
+        {
+          "chunk_id": "2008_Auslander_Liveness.pdf_chunk_17",
+          "paper": "2008_Auslander_Liveness.pdf.md",
+          "section": "Page 23",
+          "excerpt": "of the status of live performance in two fields of American jurisprudence. I begin with an examination of the effort in the early 1970s to instate prerecorded videotape trials and discuss the failure of that effort in terms of the law’s preference for live cou..."
+        },
+        {
+          "chunk_id": "2008_Auslander_Liveness.pdf_chunk_102",
+          "paper": "2008_Auslander_Liveness.pdf.md",
+          "section": "Page 35",
+          "excerpt": "Sanden, Paul (2019) Rethinking liveness in the digital age, in N. Cook , M. Ingalls , and D. Trippett (eds), The Cambridge Companion to Music in Digital Culture, ebook, Cambridge: Cambridge University Press, pp. 561–605...."
+        }
+      ]
+    },
+    {
+      "topic_id": 3,
+      "name": "Topic 3: media / mainstream / content",
+      "short_label": "media / mainstream / content",
+      "chunk_count": 27,
+      "keywords": [
+        {
+          "term": "media",
+          "c_tfidf": 0.1686
+        },
+        {
+          "term": "mainstream",
+          "c_tfidf": 0.0733
+        },
+        {
+          "term": "content",
+          "c_tfidf": 0.0718
+        },
+        {
+          "term": "news",
+          "c_tfidf": 0.056
+        },
+        {
+          "term": "sites",
+          "c_tfidf": 0.0486
+        },
+        {
+          "term": "analysis",
+          "c_tfidf": 0.0439
+        },
+        {
+          "term": "sources",
+          "c_tfidf": 0.0434
+        },
+        {
+          "term": "media environment",
+          "c_tfidf": 0.0433
+        },
+        {
+          "term": "environment",
+          "c_tfidf": 0.0404
+        },
+        {
+          "term": "hybrid",
+          "c_tfidf": 0.0393
+        }
+      ],
+      "paper_coverage": 2,
+      "share_pct": 6.2,
+      "representative_chunks": [
+        {
+          "chunk_id": "2021_Toivanen_Remediation_in_the_hybrid_media_env.pdf_chunk_3",
+          "paper": "2021_Toivanen_Remediation_in_the_hybrid_media_env.pdf.md",
+          "section": "Page 3",
+          "excerpt": "Toivanen et al. 2129 – even if unwittingly – as they claim to be the harbinger of the ‘truth’ concealed by main- stream media. Therefore, they actively work along with mainstream media to shape issue agenda (Guo and Vargo, 2018). Thus, in this article, we use ..."
+        },
+        {
+          "chunk_id": "2021_Toivanen_Remediation_in_the_hybrid_media_env.pdf_chunk_20",
+          "paper": "2021_Toivanen_Remediation_in_the_hybrid_media_env.pdf.md",
+          "section": "Page 20",
+          "excerpt": "2146 new media & society 24(9) Limitations and future work There are factors that limit the generalisation and reliability of this work. Most impor- tantly, this study focuses on a single country. Therefore, the empirical results may not be directly applicable..."
+        },
+        {
+          "chunk_id": "2021_Toivanen_Remediation_in_the_hybrid_media_env.pdf_chunk_17",
+          "paper": "2021_Toivanen_Remediation_in_the_hybrid_media_env.pdf.md",
+          "section": "Page 17",
+          "excerpt": "Toivanen et al. 2143 Discussion Our work shows that various styles of remediation take place in the hybrid media envi- ronment, providing a nuanced description about the relationship between countermedia and mainstream media. Our analysis shows that in the cas..."
+        }
+      ]
+    },
+    {
+      "topic_id": 4,
+      "name": "Topic 4: space / presence / virtual",
+      "short_label": "space / presence / virtual",
+      "chunk_count": 24,
+      "keywords": [
+        {
+          "term": "space",
+          "c_tfidf": 0.1012
+        },
+        {
+          "term": "presence",
+          "c_tfidf": 0.0731
+        },
+        {
+          "term": "virtual",
+          "c_tfidf": 0.0728
+        },
+        {
+          "term": "actors",
+          "c_tfidf": 0.0521
+        },
+        {
+          "term": "world",
+          "c_tfidf": 0.0489
+        },
+        {
+          "term": "life",
+          "c_tfidf": 0.042
+        },
+        {
+          "term": "games",
+          "c_tfidf": 0.0418
+        },
+        {
+          "term": "late",
+          "c_tfidf": 0.0403
+        },
+        {
+          "term": "game",
+          "c_tfidf": 0.04
+        },
+        {
+          "term": "meaning",
+          "c_tfidf": 0.0398
+        }
+      ],
+      "paper_coverage": 1,
+      "share_pct": 5.5,
+      "representative_chunks": [
+        {
+          "chunk_id": "2020_Berger_Phenomenology_of_Online_Spaces__Int_chunk_1",
+          "paper": "2020_Berger_Phenomenology_of_Online_Spaces__Int.md",
+          "section": "Page 1",
+          "excerpt": "Vol.:(0123456789) Human Studies (2020) 43:603–626 1 3 THEORETICAL / PHILOSOPHICAL PAPER Phenomenology of Online Spaces: Interpreting Late Modern Spatialities Viktor Berger1 Published online: 13 May 2020 © The Author(s) 2020 Abstract Sociological theories of sp..."
+        },
+        {
+          "chunk_id": "2020_Berger_Phenomenology_of_Online_Spaces__Int_chunk_7",
+          "paper": "2020_Berger_Phenomenology_of_Online_Spaces__Int.md",
+          "section": "Page 7",
+          "excerpt": "609 1 3 Phenomenology of Online Spaces: Interpreting Late Modern… with whom (s)he is perceived to share the same (virtual) place. This is illustrated by multi-player online role-playing games. In this state, actors perceiving each other are able to manipulate ..."
+        },
+        {
+          "chunk_id": "2020_Berger_Phenomenology_of_Online_Spaces__Int_chunk_2",
+          "paper": "2020_Berger_Phenomenology_of_Online_Spaces__Int.md",
+          "section": "Page 2",
+          "excerpt": "V. Berger 1 3 social life (Simmel 1907/2009; Durkheim 1899/1982; Bourdieu 1996; Giddens 1985). In addition, questions concerning the perception, conception and classifica- tion of spaces emerged early on and continue to remain of importance (Durkheim and Mauss..."
+        }
+      ]
+    }
+  ],
+  "paper_profiles": [
+    {
+      "paper": "2023_Lee_The_Impact_of.md",
+      "valid_chunks": 119,
+      "dominant_topic": 0,
+      "dominant_share": 99.2,
+      "secondary_topic": 1,
+      "secondary_share": 0.8,
+      "cross_paper_edges": 500,
+      "has_reading_card": true,
+      "topic_distribution": {
+        "Topic_0": 118,
+        "Topic_1": 1
+      }
+    },
+    {
+      "paper": "2018_Livingstone_Audiences_in_an_Age_of_Datafication.md",
+      "valid_chunks": 46,
+      "dominant_topic": 1,
+      "dominant_share": 95.7,
+      "secondary_topic": 2,
+      "secondary_share": 2.2,
+      "cross_paper_edges": 304,
+      "has_reading_card": true,
+      "topic_distribution": {
+        "Topic_0": 1,
+        "Topic_1": 44,
+        "Topic_2": 1
+      }
+    },
+    {
+      "paper": "2018_Schrøder_Audience_Reception_Research_in_a_Po.pdf.md",
+      "valid_chunks": 34,
+      "dominant_topic": 1,
+      "dominant_share": 100.0,
+      "secondary_topic": 1,
+      "secondary_share": 0.0,
+      "cross_paper_edges": 282,
+      "has_reading_card": false,
+      "topic_distribution": {
+        "Topic_1": 34
+      }
+    },
+    {
+      "paper": "2020_Kırcaburun_The_Psychology_of_Mukbang_Watching_.md",
+      "valid_chunks": 20,
+      "dominant_topic": 0,
+      "dominant_share": 100.0,
+      "secondary_topic": 0,
+      "secondary_share": 0.0,
+      "cross_paper_edges": 243,
+      "has_reading_card": false,
+      "topic_distribution": {
+        "Topic_0": 20
+      }
+    },
+    {
+      "paper": "2020_Anjani_Why_do_people_watch_others_eat_food.md",
+      "valid_chunks": 15,
+      "dominant_topic": 0,
+      "dominant_share": 100.0,
+      "secondary_topic": 0,
+      "secondary_share": 0.0,
+      "cross_paper_edges": 187,
+      "has_reading_card": true,
+      "topic_distribution": {
+        "Topic_0": 15
+      }
+    },
+    {
+      "paper": "2019_Hepp_Deep_Mediatization.pdf.md",
+      "valid_chunks": 19,
+      "dominant_topic": 1,
+      "dominant_share": 94.7,
+      "secondary_topic": 2,
+      "secondary_share": 5.3,
+      "cross_paper_edges": 180,
+      "has_reading_card": false,
+      "topic_distribution": {
+        "Topic_1": 18,
+        "Topic_2": 1
+      }
+    },
+    {
+      "paper": "2021_Toivanen_Remediation_in_the_hybrid_media_env.pdf.md",
+      "valid_chunks": 26,
+      "dominant_topic": 3,
+      "dominant_share": 100.0,
+      "secondary_topic": 3,
+      "secondary_share": 0.0,
+      "cross_paper_edges": 171,
+      "has_reading_card": true,
+      "topic_distribution": {
+        "Topic_3": 26
+      }
+    },
+    {
+      "paper": "2020_Kang_The_popularity_of_eating_broadcast.md",
+      "valid_chunks": 11,
+      "dominant_topic": 0,
+      "dominant_share": 100.0,
+      "secondary_topic": 0,
+      "secondary_share": 0.0,
+      "cross_paper_edges": 163,
+      "has_reading_card": true,
+      "topic_distribution": {
+        "Topic_0": 11
+      }
+    },
+    {
+      "paper": "2008_Auslander_Liveness.pdf.md",
+      "valid_chunks": 91,
+      "dominant_topic": 2,
+      "dominant_share": 96.7,
+      "secondary_topic": 0,
+      "secondary_share": 2.2,
+      "cross_paper_edges": 158,
+      "has_reading_card": false,
+      "topic_distribution": {
+        "Topic_0": 2,
+        "Topic_2": 88,
+        "Topic_3": 1
+      }
+    },
+    {
+      "paper": "2020_Kırcaburun_Problematic_Mukbang_Watching_and_It.md",
+      "valid_chunks": 10,
+      "dominant_topic": 0,
+      "dominant_share": 100.0,
+      "secondary_topic": 0,
+      "secondary_share": 0.0,
+      "cross_paper_edges": 142,
+      "has_reading_card": false,
+      "topic_distribution": {
+        "Topic_0": 10
+      }
+    },
+    {
+      "paper": "2020_Strand_Mukbang_and_Disordered_Eating__A_Ne.md",
+      "valid_chunks": 21,
+      "dominant_topic": 0,
+      "dominant_share": 100.0,
+      "secondary_topic": 0,
+      "secondary_share": 0.0,
+      "cross_paper_edges": 133,
+      "has_reading_card": true,
+      "topic_distribution": {
+        "Topic_0": 21
+      }
+    },
+    {
+      "paper": "2020_Berger_Phenomenology_of_Online_Spaces__Int.md",
+      "valid_chunks": 24,
+      "dominant_topic": 4,
+      "dominant_share": 100.0,
+      "secondary_topic": 4,
+      "secondary_share": 0.0,
+      "cross_paper_edges": 107,
+      "has_reading_card": true,
+      "topic_distribution": {
+        "Topic_4": 24
+      }
+    }
+  ],
+  "top_intra_topic_bridges": [
+    {
+      "sim": 0.9252,
+      "topic_u": 0,
+      "topic_v": 0,
+      "chunk_a": "2020_Kırcaburun_Problematic_Mukbang_Watching_and_It_chunk_3",
+      "paper_a": "2020_Kırcaburun_Problematic_Mukbang_Watching_and_It.md",
+      "section_a": "Page 2",
+      "excerpt_a": "Internet technologies allow individuals to engage in many different online activities. One such activity that has been gaining popularity among individuals is watching others eat food and socialize via eating broadcasts ...",
+      "chunk_b": "2020_Kırcaburun_The_Psychology_of_Mukbang_Watching__chunk_3",
+      "paper_b": "2020_Kırcaburun_The_Psychology_of_Mukbang_Watching_.md",
+      "section_b": "Page 2",
+      "excerpt_b": "online applications into individuals’ lives (e.g., gaming, gambling, sex, shopping, social networking), leading to many different forms of gratifications obtained from these activities (Montag et al. 2015). Consequently,..."
+    },
+    {
+      "sim": 0.923,
+      "topic_u": 0,
+      "topic_v": 0,
+      "chunk_a": "2020_Kırcaburun_Problematic_Mukbang_Watching_and_It_chunk_3",
+      "paper_a": "2020_Kırcaburun_Problematic_Mukbang_Watching_and_It.md",
+      "section_a": "Page 2",
+      "excerpt_a": "Internet technologies allow individuals to engage in many different online activities. One such activity that has been gaining popularity among individuals is watching others eat food and socialize via eating broadcasts ...",
+      "chunk_b": "2020_Kırcaburun_The_Psychology_of_Mukbang_Watching__chunk_2",
+      "paper_b": "2020_Kırcaburun_The_Psychology_of_Mukbang_Watching_.md",
+      "section_b": "The Author(s) 2020",
+      "excerpt_b": "Abstract Internet technology has facilitated the use of a wide variety of different activities and applications in online contexts. Despite a large amount of research regarding these activities including online social ne..."
+    },
+    {
+      "sim": 0.9221,
+      "topic_u": 0,
+      "topic_v": 0,
+      "chunk_a": "2020_Kırcaburun_Problematic_Mukbang_Watching_and_It_chunk_9",
+      "paper_a": "2020_Kırcaburun_Problematic_Mukbang_Watching_and_It.md",
+      "section_a": "Page 8",
+      "excerpt_a": "present results (both inside and outside of Turkey). Future studies should attempt to replicate the findings here recruiting higher numbers of participants from different age groups and cultures. Third, the data were col...",
+      "chunk_b": "2020_Kırcaburun_The_Psychology_of_Mukbang_Watching__chunk_21",
+      "paper_b": "2020_Kırcaburun_The_Psychology_of_Mukbang_Watching_.md",
+      "section_b": "Page 20",
+      "excerpt_b": "Nevertheless, the present scoping study is the first to review the extant literature theoret- ically discussing or empirically examining the psychological characteristics of mukbang viewers and consequences of mukbang wa..."
+    },
+    {
+      "sim": 0.9171,
+      "topic_u": 0,
+      "topic_v": 0,
+      "chunk_a": "2020_Kırcaburun_Problematic_Mukbang_Watching_and_It_chunk_9",
+      "paper_a": "2020_Kırcaburun_Problematic_Mukbang_Watching_and_It.md",
+      "section_a": "Page 8",
+      "excerpt_a": "present results (both inside and outside of Turkey). Future studies should attempt to replicate the findings here recruiting higher numbers of participants from different age groups and cultures. Third, the data were col...",
+      "chunk_b": "2020_Strand_Mukbang_and_Disordered_Eating__A_Ne_chunk_21",
+      "paper_b": "2020_Strand_Mukbang_and_Disordered_Eating__A_Ne.md",
+      "section_b": "Page 21",
+      "excerpt_b": "traditional qualitative study. However, the approach naturally does not allow for an in-depth exploration with follow-up questions, informant clariﬁcations, etc. Furthermore, due to the inherently subjective nature of on..."
+    },
+    {
+      "sim": 0.9128,
+      "topic_u": 0,
+      "topic_v": 0,
+      "chunk_a": "2020_Kırcaburun_Problematic_Mukbang_Watching_and_It_chunk_2",
+      "paper_a": "2020_Kırcaburun_Problematic_Mukbang_Watching_and_It.md",
+      "section_a": "The Author(s) 2020",
+      "excerpt_a": "Abstract Internet technology has facilitated the use of a wide variety of different activities and applications in online contexts. One such activity is watching mukbang (i.e., watching videos of “eating broadcasts” wher...",
+      "chunk_b": "2020_Kırcaburun_The_Psychology_of_Mukbang_Watching__chunk_2",
+      "paper_b": "2020_Kırcaburun_The_Psychology_of_Mukbang_Watching_.md",
+      "section_b": "The Author(s) 2020",
+      "excerpt_b": "Abstract Internet technology has facilitated the use of a wide variety of different activities and applications in online contexts. Despite a large amount of research regarding these activities including online social ne..."
+    },
+    {
+      "sim": 0.9079,
+      "topic_u": 0,
+      "topic_v": 0,
+      "chunk_a": "2020_Kırcaburun_Problematic_Mukbang_Watching_and_It_chunk_2",
+      "paper_a": "2020_Kırcaburun_Problematic_Mukbang_Watching_and_It.md",
+      "section_a": "The Author(s) 2020",
+      "excerpt_a": "Abstract Internet technology has facilitated the use of a wide variety of different activities and applications in online contexts. One such activity is watching mukbang (i.e., watching videos of “eating broadcasts” wher...",
+      "chunk_b": "2020_Strand_Mukbang_and_Disordered_Eating__A_Ne_chunk_1",
+      "paper_b": "2020_Strand_Mukbang_and_Disordered_Eating__A_Ne.md",
+      "section_b": "Page 1",
+      "excerpt_b": "ORIGINAL PAPER Mukbang and Disordered Eating: A Netnographic Analysis of Online Eating Broadcasts Mattias Strand1,2 · Sanna Aila Gustafsson3 Published online: 10 April 2020 © The Author(s) 2020 Abstract Mukbang is a rece..."
+    },
+    {
+      "sim": 0.9079,
+      "topic_u": 0,
+      "topic_v": 0,
+      "chunk_a": "2020_Kırcaburun_Problematic_Mukbang_Watching_and_It_chunk_7",
+      "paper_a": "2020_Kırcaburun_Problematic_Mukbang_Watching_and_It.md",
+      "section_a": "Page 6",
+      "excerpt_a": "CI 90% (0.06, 0.09), SRMR = 0.07, CFI = 0.95, GFI = 0.86). Problematic mukbang watching was positively associated with both disordered eating (β = 0.43, p < 0.01; 95% CI [0.10, 0.47]) and internet addiction (β = 0.29, p ...",
+      "chunk_b": "2020_Kırcaburun_The_Psychology_of_Mukbang_Watching__chunk_21",
+      "paper_b": "2020_Kırcaburun_The_Psychology_of_Mukbang_Watching_.md",
+      "section_b": "Page 20",
+      "excerpt_b": "Nevertheless, the present scoping study is the first to review the extant literature theoret- ically discussing or empirically examining the psychological characteristics of mukbang viewers and consequences of mukbang wa..."
+    },
+    {
+      "sim": 0.907,
+      "topic_u": 0,
+      "topic_v": 0,
+      "chunk_a": "2020_Kırcaburun_Problematic_Mukbang_Watching_and_It_chunk_8",
+      "paper_a": "2020_Kırcaburun_Problematic_Mukbang_Watching_and_It.md",
+      "section_a": "Page 7",
+      "excerpt_a": "eating). According to the tested structural equation model, and consistent with the theoretical assumptions of compensatory internet use model and coping style theory, problematic mukbang watching was positively associat...",
+      "chunk_b": "2020_Strand_Mukbang_and_Disordered_Eating__A_Ne_chunk_1",
+      "paper_b": "2020_Strand_Mukbang_and_Disordered_Eating__A_Ne.md",
+      "section_b": "Page 1",
+      "excerpt_b": "ORIGINAL PAPER Mukbang and Disordered Eating: A Netnographic Analysis of Online Eating Broadcasts Mattias Strand1,2 · Sanna Aila Gustafsson3 Published online: 10 April 2020 © The Author(s) 2020 Abstract Mukbang is a rece..."
+    }
+  ],
+  "top_inter_topic_bridges": [
+    {
+      "sim": 0.8207,
+      "topic_u": 1,
+      "topic_v": 3,
+      "chunk_a": "2018_Livingstone_Audiences_in_an_Age_of_Datafication_chunk_26",
+      "paper_a": "2018_Livingstone_Audiences_in_an_Age_of_Datafication.md",
+      "section_a": "Page 8",
+      "excerpt_a": "We are left with a contradiction—the media are becoming more and more important across ever more fields of society, and yet people’s engagement with such media is, seemingly, unimportant. In the field of political commun...",
+      "chunk_b": "2021_Toivanen_Remediation_in_the_hybrid_media_env.pdf_chunk_21",
+      "paper_b": "2021_Toivanen_Remediation_in_the_hybrid_media_env.pdf.md",
+      "section_b": "Page 21",
+      "excerpt_b": "Toivanen et al. 2147 point for additional investigation, where the core idea is that one medium is presenting con- tent that has already been mediated by another medium. This approach contributes to further increasing th..."
+    },
+    {
+      "sim": 0.8071,
+      "topic_u": 1,
+      "topic_v": 3,
+      "chunk_a": "2018_Schrøder_Audience_Reception_Research_in_a_Po.pdf_chunk_18",
+      "paper_a": "2018_Schrøder_Audience_Reception_Research_in_a_Po.pdf.md",
+      "section_a": "Page 13",
+      "excerpt_a": "In this pursuit, they are struggling with some of the same conceptual problems that faced 1970s reception research, notably the power of the mass media’s preferred meanings: In the digital environment this is being trans...",
+      "chunk_b": "2021_Toivanen_Remediation_in_the_hybrid_media_env.pdf_chunk_20",
+      "paper_b": "2021_Toivanen_Remediation_in_the_hybrid_media_env.pdf.md",
+      "section_b": "Page 20",
+      "excerpt_b": "2146 new media & society 24(9) Limitations and future work There are factors that limit the generalisation and reliability of this work. Most impor- tantly, this study focuses on a single country. Therefore, the empirica..."
+    },
+    {
+      "sim": 0.8054,
+      "topic_u": 1,
+      "topic_v": 3,
+      "chunk_a": "2018_Schrøder_Audience_Reception_Research_in_a_Po.pdf_chunk_18",
+      "paper_a": "2018_Schrøder_Audience_Reception_Research_in_a_Po.pdf.md",
+      "section_a": "Page 13",
+      "excerpt_a": "In this pursuit, they are struggling with some of the same conceptual problems that faced 1970s reception research, notably the power of the mass media’s preferred meanings: In the digital environment this is being trans...",
+      "chunk_b": "2021_Toivanen_Remediation_in_the_hybrid_media_env.pdf_chunk_3",
+      "paper_b": "2021_Toivanen_Remediation_in_the_hybrid_media_env.pdf.md",
+      "section_b": "Page 3",
+      "excerpt_b": "Toivanen et al. 2129 – even if unwittingly – as they claim to be the harbinger of the ‘truth’ concealed by main- stream media. Therefore, they actively work along with mainstream media to shape issue agenda (Guo and Varg..."
+    },
+    {
+      "sim": 0.8048,
+      "topic_u": 1,
+      "topic_v": 3,
+      "chunk_a": "2019_Hepp_Deep_Mediatization.pdf_chunk_19",
+      "paper_a": "2019_Hepp_Deep_Mediatization.pdf.md",
+      "section_a": "Page 22",
+      "excerpt_a": "Introduction ﻿ 16 and communications research (Hepp et al. 2017). Our aim in these publications was to operationalize research on deep mediatization and I will refer to them frequently. NOTES 1\t See, www.s​piege​l.de/​wi...",
+      "chunk_b": "2021_Toivanen_Remediation_in_the_hybrid_media_env.pdf_chunk_19",
+      "paper_b": "2021_Toivanen_Remediation_in_the_hybrid_media_env.pdf.md",
+      "section_b": "Page 19",
+      "excerpt_b": "Toivanen et al. 2145 beneficial research direction. This line of thought highlights the critical role that media literacy has in the hybrid media environment, where various actors and motives can eas- ily publish content..."
+    },
+    {
+      "sim": 0.8036,
+      "topic_u": 1,
+      "topic_v": 3,
+      "chunk_a": "2018_Schrøder_Audience_Reception_Research_in_a_Po.pdf_chunk_20",
+      "paper_a": "2018_Schrøder_Audience_Reception_Research_in_a_Po.pdf.md",
+      "section_a": "Page 15",
+      "excerpt_a": "seen as a reactive agent: someone who must learn how to adapt to and cope with the forces of mediatization, rather than as someone who is also actively implicated in the constitutive complexity of mediatization. This is ...",
+      "chunk_b": "2021_Toivanen_Remediation_in_the_hybrid_media_env.pdf_chunk_19",
+      "paper_b": "2021_Toivanen_Remediation_in_the_hybrid_media_env.pdf.md",
+      "section_b": "Page 19",
+      "excerpt_b": "Toivanen et al. 2145 beneficial research direction. This line of thought highlights the critical role that media literacy has in the hybrid media environment, where various actors and motives can eas- ily publish content..."
+    },
+    {
+      "sim": 0.8031,
+      "topic_u": 1,
+      "topic_v": 3,
+      "chunk_a": "2019_Hepp_Deep_Mediatization.pdf_chunk_8",
+      "paper_a": "2019_Hepp_Deep_Mediatization.pdf.md",
+      "section_a": "Page 11",
+      "excerpt_a": "﻿Introduction 5 but more about the differentiation of highly connected digital media and how this affects communication. The focus has shifted, therefore, to life’s ‘polymedia’ (Madianou 2014: 323) character and the ‘med...",
+      "chunk_b": "2021_Toivanen_Remediation_in_the_hybrid_media_env.pdf_chunk_19",
+      "paper_b": "2021_Toivanen_Remediation_in_the_hybrid_media_env.pdf.md",
+      "section_b": "Page 19",
+      "excerpt_b": "Toivanen et al. 2145 beneficial research direction. This line of thought highlights the critical role that media literacy has in the hybrid media environment, where various actors and motives can eas- ily publish content..."
+    },
+    {
+      "sim": 0.803,
+      "topic_u": 1,
+      "topic_v": 3,
+      "chunk_a": "2019_Hepp_Deep_Mediatization.pdf_chunk_15",
+      "paper_a": "2019_Hepp_Deep_Mediatization.pdf.md",
+      "section_a": "Page 18",
+      "excerpt_a": "Introduction ﻿ 12 these recursive loops they are themselves an influential factor in the transformation of social phenomena. THE CHAPTERS OF THIS BOOK It is from this point of view that the arguments that follow will flo...",
+      "chunk_b": "2021_Toivanen_Remediation_in_the_hybrid_media_env.pdf_chunk_19",
+      "paper_b": "2021_Toivanen_Remediation_in_the_hybrid_media_env.pdf.md",
+      "section_b": "Page 19",
+      "excerpt_b": "Toivanen et al. 2145 beneficial research direction. This line of thought highlights the critical role that media literacy has in the hybrid media environment, where various actors and motives can eas- ily publish content..."
+    },
+    {
+      "sim": 0.8025,
+      "topic_u": 1,
+      "topic_v": 3,
+      "chunk_a": "2018_Schrøder_Audience_Reception_Research_in_a_Po.pdf_chunk_11",
+      "paper_a": "2018_Schrøder_Audience_Reception_Research_in_a_Po.pdf.md",
+      "section_a": "Page 8",
+      "excerpt_a": "The third stage (popular citizenship, app. 1994 onwards) saw the appearance of Livingstone & Lunt’s (1994) ground-breaking study of the reception of studio debate programs. This study was unique in adding a quantitative ...",
+      "chunk_b": "2021_Toivanen_Remediation_in_the_hybrid_media_env.pdf_chunk_21",
+      "paper_b": "2021_Toivanen_Remediation_in_the_hybrid_media_env.pdf.md",
+      "section_b": "Page 21",
+      "excerpt_b": "Toivanen et al. 2147 point for additional investigation, where the core idea is that one medium is presenting con- tent that has already been mediated by another medium. This approach contributes to further increasing th..."
+    }
+  ],
+  "topic_connectivity_and_holes": [
+    {
+      "topic_a": 3,
+      "topic_b": 4,
+      "cross_paper_bridge_edges": 2,
+      "centroid_cosine": 0.8025,
+      "is_structural_hole": true
+    },
+    {
+      "topic_a": 2,
+      "topic_b": 3,
+      "cross_paper_bridge_edges": 6,
+      "centroid_cosine": 0.8346,
+      "is_structural_hole": true
+    },
+    {
+      "topic_a": 0,
+      "topic_b": 4,
+      "cross_paper_bridge_edges": 17,
+      "centroid_cosine": 0.7946,
+      "is_structural_hole": true
+    },
+    {
+      "topic_a": 0,
+      "topic_b": 2,
+      "cross_paper_bridge_edges": 20,
+      "centroid_cosine": 0.8112,
+      "is_structural_hole": true
+    },
+    {
+      "topic_a": 2,
+      "topic_b": 4,
+      "cross_paper_bridge_edges": 22,
+      "centroid_cosine": 0.8077,
+      "is_structural_hole": true
+    },
+    {
+      "topic_a": 0,
+      "topic_b": 3,
+      "cross_paper_bridge_edges": 23,
+      "centroid_cosine": 0.82,
+      "is_structural_hole": true
+    },
+    {
+      "topic_a": 0,
+      "topic_b": 1,
+      "cross_paper_bridge_edges": 46,
+      "centroid_cosine": 0.8409,
+      "is_structural_hole": false
+    },
+    {
+      "topic_a": 1,
+      "topic_b": 4,
+      "cross_paper_bridge_edges": 66,
+      "centroid_cosine": 0.859,
+      "is_structural_hole": false
+    },
+    {
+      "topic_a": 1,
+      "topic_b": 2,
+      "cross_paper_bridge_edges": 102,
+      "centroid_cosine": 0.8845,
+      "is_structural_hole": false
+    },
+    {
+      "topic_a": 1,
+      "topic_b": 3,
+      "cross_paper_bridge_edges": 140,
+      "centroid_cosine": 0.9127,
+      "is_structural_hole": false
+    }
+  ]
+}

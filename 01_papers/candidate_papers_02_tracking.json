@@ -1,0 +1,90 @@
+{
+  "sequence_id": "02",
+  "candidate_file": "candidate_papers_02.md",
+  "query": "Mukbang",
+  "last_updated": "2026-10-15 16:46:10",
+  "summary": {
+    "total_candidates": 10,
+    "total_included": 6,
+    "oa_downloaded": 3,
+    "subscription_provided": 3,
+    "subscription_pending": 0
+  },
+  "oa_downloaded_papers": [
+    {
+      "index": 5,
+      "title": "The Psychology of Mukbang Watching: A Scoping Review of the Academic and Non-academic Literature",
+      "first_author": "Kırcaburun",
+      "year": 2020,
+      "source": "International Journal of Mental Health and Addiction",
+      "doi": "https://doi.org/10.1007/s11469-019-00211-0",
+      "pdf_filename": "2020_Kırcaburun_The_Psychology_of_Mukbang_Watching_.pdf",
+      "pdf_path": "01_papers\\raw_pdf\\2020_Kırcaburun_The_Psychology_of_Mukbang_Watching_.pdf",
+      "file_size_kb": 615.9,
+      "download_time": "2026-10-15 14:37:12"
+    },
+    {
+      "index": 7,
+      "title": "Mukbang and Disordered Eating: A Netnographic Analysis of Online Eating Broadcasts",
+      "first_author": "Strand",
+      "year": 2020,
+      "source": "Culture Medicine and Psychiatry",
+      "doi": "https://doi.org/10.1007/s11013-020-09674-6",
+      "pdf_filename": "2020_Strand_Mukbang_and_Disordered_Eating__A_Ne.pdf",
+      "pdf_path": "01_papers\\raw_pdf\\2020_Strand_Mukbang_and_Disordered_Eating__A_Ne.pdf",
+      "file_size_kb": 303.3,
+      "download_time": "2026-10-15 14:37:16"
+    },
+    {
+      "index": 9,
+      "title": "Problematic Mukbang Watching and Its Relationship to Disordered Eating and Internet Addiction: A Pilot Study Among Emerging Adult Mukbang Watchers",
+      "first_author": "Kırcaburun",
+      "year": 2020,
+      "source": "International Journal of Mental Health and Addiction",
+      "doi": "https://doi.org/10.1007/s11469-020-00309-w",
+      "pdf_filename": "2020_Kırcaburun_Problematic_Mukbang_Watching_and_It.pdf",
+      "pdf_path": "01_papers\\raw_pdf\\2020_Kırcaburun_Problematic_Mukbang_Watching_and_It.pdf",
+      "file_size_kb": 385.9,
+      "download_time": "2026-10-15 14:51:27"
+    }
+  ],
+  "subscription_provided_papers": [
+    {
+      "index": 4,
+      "title": "The popularity of eating broadcast: Content analysis of “mukbang” YouTube videos, media coverage, and the health impact of “mukbang” on public",
+      "first_author": "Kang",
+      "year": 2020,
+      "source": "Health Informatics Journal",
+      "doi": "https://doi.org/10.1177/1460458220901360",
+      "pdf_filename": "2020_Kang_The_popularity_of_eating_broadcast.pdf",
+      "pdf_path": "01_papers\\raw_pdf\\2020_Kang_The_popularity_of_eating_broadcast.pdf",
+      "file_size_kb": 327.9,
+      "provided_time": "2026-10-15 16:46:10"
+    },
+    {
+      "index": 6,
+      "title": "The Impact of Mukbang Live Streaming Commerce on Consumers’ Overconsumption Behavior",
+      "first_author": "Lee",
+      "year": 2023,
+      "source": "Journal of Interactive Marketing",
+      "doi": "https://doi.org/10.1177/10949968231156104",
+      "pdf_filename": "2023_Lee_The_Impact_of.pdf",
+      "pdf_path": "01_papers\\raw_pdf\\2023_Lee_The_Impact_of.pdf",
+      "file_size_kb": 1333.0,
+      "provided_time": "2026-10-15 16:46:10"
+    },
+    {
+      "index": 8,
+      "title": "Why do people watch others eat food? An Empirical Study on the Motivations and Practices of Mukbang Viewers",
+      "first_author": "Anjani",
+      "year": 2020,
+      "source": "CHI Conference on Human Factors in Computing Systems",
+      "doi": "https://doi.org/10.1145/3313831.3376567",
+      "pdf_filename": "2020_Anjani_Why_do_people_watch_others_eat_food.pdf",
+      "pdf_path": "01_papers\\raw_pdf\\2020_Anjani_Why_do_people_watch_others_eat_food.pdf",
+      "file_size_kb": 1571.4,
+      "provided_time": "2026-10-15 16:46:10"
+    }
+  ],
+  "subscription_pending_papers": []
+}

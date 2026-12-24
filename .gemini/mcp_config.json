@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "literature-workflow": {
+      "command": "C:\\Users\\user\\.venvs\\thesis_env\\Scripts\\python.exe",
+      "args": [
+        "-B",
+        "-u",
+        "C:\\Users\\user\\Documents\\GitHub\\my_thesis_youni\\scripts\\literature_workflow_mcp.py"
+      ],
+      "env": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONIOENCODING": "utf-8",
+        "PYTHONUTF8": "1",
+        "SystemRoot": "C:\\Windows"
+      }
+    }
+  }
+}

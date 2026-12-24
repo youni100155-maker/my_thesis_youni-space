@@ -1,0 +1,78 @@
+{
+  "sequence_id": "03",
+  "candidate_file": "candidate_papers_03.md",
+  "query": "deep mediatization",
+  "last_updated": "2026-10-15 16:45:41",
+  "summary": {
+    "total_candidates": 10,
+    "total_included": 6,
+    "oa_downloaded": 2,
+    "subscription_provided": 0,
+    "subscription_pending": 4
+  },
+  "oa_downloaded_papers": [
+    {
+      "index": 2,
+      "title": "Audiences in an Age of Datafication: Critical Questions for Media Research",
+      "first_author": "Livingstone",
+      "year": 2018,
+      "source": "Television & New Media",
+      "doi": "https://doi.org/10.1177/1527476418811118",
+      "pdf_filename": "2018_Livingstone_Audiences_in_an_Age_of_Datafication.pdf",
+      "pdf_path": "01_papers\\raw_pdf\\2018_Livingstone_Audiences_in_an_Age_of_Datafication.pdf",
+      "file_size_kb": 576.4,
+      "download_time": "2026-10-15 16:45:32"
+    },
+    {
+      "index": 5,
+      "title": "Phenomenology of Online Spaces: Interpreting Late Modern Spatialities",
+      "first_author": "Berger",
+      "year": 2020,
+      "source": "Human Studies",
+      "doi": "https://doi.org/10.1007/s10746-020-09545-4",
+      "pdf_filename": "2020_Berger_Phenomenology_of_Online_Spaces__Int.pdf",
+      "pdf_path": "01_papers\\raw_pdf\\2020_Berger_Phenomenology_of_Online_Spaces__Int.pdf",
+      "file_size_kb": 607.6,
+      "download_time": "2026-10-15 16:45:40"
+    }
+  ],
+  "subscription_provided_papers": [],
+  "subscription_pending_papers": [
+    {
+      "index": 1,
+      "title": "Deep Mediatization",
+      "first_author": "Hepp",
+      "year": 2019,
+      "source": "Routledge eBooks",
+      "doi": "https://doi.org/10.4324/9781351064903",
+      "suggested_filename": "2019_Hepp_Deep_Mediatization.pdf"
+    },
+    {
+      "index": 3,
+      "title": "Liveness",
+      "first_author": "Auslander",
+      "year": 2008,
+      "source": "Routledge eBooks",
+      "doi": "https://doi.org/10.4324/9780203938133",
+      "suggested_filename": "2008_Auslander_Liveness.pdf"
+    },
+    {
+      "index": 4,
+      "title": "Audience Reception Research in a Post-broadcasting Digital Age",
+      "first_author": "Schrøder",
+      "year": 2018,
+      "source": "Television & New Media",
+      "doi": "https://doi.org/10.1177/1527476418811114",
+      "suggested_filename": "2018_Schrøder_Audience_Reception_Research_in_a_Po.pdf"
+    },
+    {
+      "index": 7,
+      "title": "Remediation in the hybrid media environment: Understanding countermedia in context",
+      "first_author": "Toivanen",
+      "year": 2021,
+      "source": "New Media & Society",
+      "doi": "https://doi.org/10.1177/1461444821992701",
+      "suggested_filename": "2021_Toivanen_Remediation_in_the_hybrid_media_env.pdf"
+    }
+  ]
+}

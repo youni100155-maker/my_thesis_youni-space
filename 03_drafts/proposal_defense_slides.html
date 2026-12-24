@@ -1,0 +1,2703 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>吃播怎麼播？如何看？軍人解讀吃播初探｜碩士學位論文計畫口試</title>
+  <style>
+    :root {
+      --bg-page: #F6F3EC;
+      --bg-stage: #FAF8F4;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #EFECE3;
+      --bg-accent-soft: #FBF0EA;
+      --bg-navy-soft: #EDF2F7;
+      --bg-sage-soft: #EAF3EF;
+      --text-main: #1A2433;
+      --text-secondary: #475569;
+      --text-muted: #6B7280;
+      --border: #E2DDD2;
+      --border-strong: #CFC8B8;
+      --navy: #1B324D;
+      --navy-light: #2D4F76;
+      --amber: #C85A32;
+      --amber-light: #E07A52;
+      --sage: #2F6B57;
+      --gold: #B7791F;
+      --shadow-sm: 0 2px 8px rgba(27, 50, 77, 0.06);
+      --shadow-md: 0 10px 30px rgba(27, 50, 77, 0.09);
+      --shadow-lg: 0 20px 50px rgba(27, 50, 77, 0.14);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
+      --font-mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Menlo, Consolas, monospace;
+    }
+
+    html[data-theme="dark"] {
+      --bg-page: #0B121D;
+      --bg-stage: #111A28;
+      --bg-card: #182436;
+      --bg-subtle: #1E2C42;
+      --bg-accent-soft: rgba(232, 122, 82, 0.14);
+      --bg-navy-soft: rgba(96, 152, 214, 0.14);
+      --bg-sage-soft: rgba(74, 173, 138, 0.14);
+      --text-main: #F1F5F9;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --border: #26364F;
+      --border-strong: #374D6E;
+      --navy: #7FB3EC;
+      --navy-light: #A5CCFA;
+      --amber: #F08A5D;
+      --amber-light: #F7A882;
+      --sage: #58C09B;
+      --gold: #EBB85B;
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 22px 54px rgba(0, 0, 0, 0.5);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* App Shell */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+    }
+
+    /* Top Chrome Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 18px;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      z-index: 30;
+      flex-shrink: 0;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    body.zen-mode .topbar,
+    body.zen-mode .bottombar {
+      display: none;
+    }
+
+    .brand-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--amber), var(--navy));
+      flex-shrink: 0;
+    }
+
+    .chapter-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 2px 0;
+    }
+    .chapter-nav::-webkit-scrollbar { display: none; }
+
+    .chap-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+    .chap-btn:hover {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+    }
+    .chap-btn.active {
+      background: var(--bg-navy-soft);
+      color: var(--navy);
+      border-color: var(--border-strong);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-stage);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+    .icon-btn:hover {
+      border-color: var(--navy);
+      color: var(--navy);
+      background: var(--bg-navy-soft);
+    }
+    .icon-btn.active {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #fff;
+    }
+
+    .timer-display {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.5px;
+    }
+
+    /* Slide Viewport */
+    .stage-wrapper {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 24px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .slide-deck {
+      width: 100%;
+      max-width: 1240px;
+      height: 100%;
+      max-height: 760px;
+      position: relative;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      background: var(--bg-stage);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 34px 44px 28px;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(14px) scale(0.99);
+      transition: opacity 0.32s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+      z-index: 2;
+    }
+
+    /* Slide Header & Footer */
+    .slide-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .slide-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--amber);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .slide-kicker::before {
+      content: "";
+      width: 16px;
+      height: 2px;
+      background: var(--amber);
+      border-radius: 2px;
+    }
+
+    .slide-title {
+      font-family: var(--font-serif);
+      font-size: clamp(22px, 2.5vw, 31px);
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.25;
+      letter-spacing: 0.01em;
+    }
+
+    .slide-subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-height: 0;
+    }
+
+    .slide-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      font-size: 12px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .page-badge {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--navy);
+      background: var(--bg-navy-soft);
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    /* Bottom Navigation Bar */
+    .bottombar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 22px;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      flex-shrink: 0;
+      z-index: 30;
+    }
+
+    .progress-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 7px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 4%;
+      background: linear-gradient(90deg, var(--navy), var(--amber));
+      border-radius: 999px;
+      transition: width 0.28s ease;
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-stage);
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.16s ease;
+    }
+    .nav-btn:hover:not(:disabled) {
+      border-color: var(--navy);
+      background: var(--bg-navy-soft);
+      color: var(--navy);
+    }
+    .nav-btn.primary {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+    html[data-theme="dark"] .nav-btn.primary {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #0B121D;
+    }
+    .nav-btn.primary:hover:not(:disabled) {
+      opacity: 0.92;
+    }
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .kbd-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    kbd {
+      display: inline-block;
+      padding: 1px 6px;
+      font-size: 11px;
+      font-family: var(--font-mono);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      color: var(--text-secondary);
+    }
+
+    /* Reusable Components */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card.interactive {
+      cursor: pointer;
+    }
+    .card.interactive:hover {
+      transform: translateY(-2px);
+      border-color: var(--amber);
+      box-shadow: var(--shadow-md);
+    }
+    .card.selected {
+      border-color: var(--amber);
+      background: var(--bg-accent-soft);
+      opacity: 1 !important;
+    }
+
+    .callout {
+      background: var(--bg-navy-soft);
+      border-left: 4px solid var(--navy);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 13px 18px;
+      font-size: 14px;
+      color: var(--text-main);
+    }
+    .callout.amber {
+      background: var(--bg-accent-soft);
+      border-left-color: var(--amber);
+    }
+    .callout.sage {
+      background: var(--bg-sage-soft);
+      border-left-color: var(--sage);
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+    }
+    .tag.navy { background: var(--bg-navy-soft); color: var(--navy); }
+    .tag.amber { background: var(--bg-accent-soft); color: var(--amber); }
+    .tag.sage { background: var(--bg-sage-soft); color: var(--sage); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+
+    /* Cover & Closing Slides */
+    .cover-slide {
+      background:
+        radial-gradient(circle at 88% 18%, rgba(200, 90, 50, 0.13), transparent 42%),
+        radial-gradient(circle at 12% 86%, rgba(27, 50, 77, 0.12), transparent 46%),
+        var(--bg-stage);
+      justify-content: space-between;
+      padding: 46px 56px 34px;
+    }
+
+    .cover-emblem {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      box-shadow: var(--shadow-sm);
+      width: fit-content;
+    }
+
+    .cover-hero {
+      margin: auto 0;
+      max-width: 900px;
+    }
+
+    .cover-main-title {
+      font-family: var(--font-serif);
+      font-size: clamp(32px, 4.3vw, 52px);
+      font-weight: 800;
+      line-height: 1.22;
+      color: var(--text-main);
+      margin-bottom: 16px;
+      letter-spacing: 0.02em;
+    }
+    .cover-main-title .highlight {
+      color: var(--amber);
+    }
+
+    .cover-en-title {
+      font-size: clamp(14px, 1.5vw, 19px);
+      color: var(--text-secondary);
+      font-weight: 500;
+      line-height: 1.5;
+      border-left: 3px solid var(--amber);
+      padding-left: 16px;
+      margin-bottom: 28px;
+    }
+
+    .cover-meta-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 36px;
+      padding: 18px 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+    }
+    .meta-item label {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+    .meta-item strong {
+      font-size: 16px;
+      color: var(--navy);
+    }
+
+    /* Outline Grid (Slide 2) */
+    .outline-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 18px 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: left;
+      font-family: inherit;
+      width: 100%;
+    }
+    .outline-card:hover {
+      border-color: var(--amber);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+    .outline-num {
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--amber);
+      line-height: 1;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg-accent-soft);
+      flex-shrink: 0;
+    }
+    .outline-card h3 {
+      font-size: 17px;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .outline-card p {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    /* Stat Cards (Slide 4) */
+    .stat-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+    .stat-card::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--navy), var(--amber));
+    }
+    .stat-year {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--amber);
+      margin-bottom: 8px;
+    }
+    .stat-number {
+      font-size: clamp(28px, 3vw, 40px);
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+    .stat-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    /* Timeline (Slide 5) */
+    .timeline-track {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      position: relative;
+      padding-top: 10px;
+    }
+    .timeline-node {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 13px 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+    .timeline-node:hover,
+    .timeline-node.active {
+      border-color: var(--amber);
+      background: var(--bg-accent-soft);
+      transform: translateY(-2px);
+    }
+    .tl-year {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--amber);
+    }
+    .tl-place {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 2px 0 6px;
+    }
+    .tl-text {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    /* Pill Tabs / Filters */
+    .pill-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--bg-subtle);
+      padding: 4px;
+      border-radius: 12px;
+      width: fit-content;
+    }
+    .pill-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 6px 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.18s ease;
+    }
+    .pill-tab.active {
+      background: var(--bg-card);
+      color: var(--navy);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Tables */
+    .data-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      text-align: left;
+    }
+    table.data-table th {
+      background: var(--bg-subtle);
+      color: var(--navy);
+      font-weight: 700;
+      padding: 12px 15px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    table.data-table td {
+      padding: 12px 15px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-main);
+      vertical-align: middle;
+    }
+    table.data-table tr:last-child td { border-bottom: none; }
+    table.data-table tr.clickable-row {
+      cursor: pointer;
+      transition: background 0.16s ease;
+    }
+    table.data-table tr.clickable-row:hover {
+      background: var(--bg-subtle);
+    }
+    table.data-table tr.highlight-row {
+      background: var(--bg-accent-soft);
+    }
+    table.data-table tr.highlight-row td:first-child {
+      font-weight: 800;
+      color: var(--amber);
+    }
+
+    /* Bar visual */
+    .bar-bg {
+      width: 100%;
+      height: 10px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--navy), var(--amber));
+      transition: width 0.5s ease;
+    }
+    .bar-fill.sage { background: linear-gradient(90deg, var(--sage), #63B995); }
+
+    /* Stepper (Slide 18) */
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .step-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 10px;
+      cursor: pointer;
+      text-align: center;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+    .step-btn:hover { border-color: var(--navy); }
+    .step-btn.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #fff;
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+    html[data-theme="dark"] .step-btn.active {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #0B121D;
+    }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--bg-accent-soft);
+      color: var(--amber);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .step-btn.active .step-num {
+      background: rgba(255,255,255,0.22);
+      color: inherit;
+    }
+    .step-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    /* Dual-track architecture (Slide 16) */
+    .arch-box {
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      background: var(--bg-card);
+      transition: all 0.25s ease;
+    }
+    .arch-box.lit {
+      border-color: var(--amber);
+      box-shadow: 0 0 0 3px var(--bg-accent-soft);
+    }
+    .arch-box.lit-navy {
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px var(--bg-navy-soft);
+    }
+
+    /* Timeflow mini visualizer (Slide 14) */
+    .timeflow-bar {
+      display: flex;
+      height: 36px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .tf-seg {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      overflow: hidden;
+      padding: 0 6px;
+      transition: flex 0.35s ease;
+    }
+
+    /* Overview Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 18, 29, 0.72);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 24px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .overview-panel {
+      background: var(--bg-stage);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 1120px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+    .overview-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 22px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-card);
+    }
+    .overview-grid {
+      padding: 18px 22px;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 12px;
+    }
+    .thumb-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      transition: all 0.16s ease;
+    }
+    .thumb-card:hover {
+      border-color: var(--amber);
+      transform: translateY(-2px);
+    }
+    .thumb-card.current {
+      border: 2px solid var(--amber);
+      background: var(--bg-accent-soft);
+    }
+    .thumb-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--amber);
+      margin-bottom: 3px;
+    }
+    .thumb-chap {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .thumb-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.35;
+    }
+
+    /* Floating Zen exit pill */
+    .zen-exit {
+      position: fixed;
+      top: 12px;
+      right: 14px;
+      z-index: 50;
+      display: none;
+    }
+    body.zen-mode .zen-exit { display: inline-flex; }
+
+    .dual-track-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+    .outline-af-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 960px) {
+      .slide { padding: 22px 22px 18px; }
+      .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .timeline-track { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stepper { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .kbd-hint { display: none; }
+    }
+    @media (max-width: 640px) {
+      .stage-wrapper { padding: 8px; }
+      .slide { padding: 16px; border-radius: 14px; }
+      .grid-2, .grid-3, .grid-4, .timeline-track, .dual-track-grid, .outline-af-grid { grid-template-columns: 1fr; }
+      .stepper { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .topbar { padding: 8px 10px; }
+      .brand-pill span.hide-sm, .icon-btn span.hide-sm { display: none; }
+      .cover-slide { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <button class="icon-btn zen-exit" id="exitZenBtn" title="離開簡潔放映模式 (H)">✕ 顯示工具列</button>
+
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand-pill" id="goHomeBrand" title="回到封面頁">
+        <span class="brand-dot"></span>
+        <span class="hide-sm">吃播怎麼播？如何看？</span>
+      </div>
+
+      <nav class="chapter-nav" id="chapterNav" aria-label="簡報章節導覽">
+        <button class="chap-btn" data-jump="1">封面</button>
+        <button class="chap-btn" data-jump="2">大綱</button>
+        <button class="chap-btn" data-jump="3">01 背景與動機</button>
+        <button class="chap-btn" data-jump="8">02 目的與問題</button>
+        <button class="chap-btn" data-jump="10">03 文獻探討</button>
+        <button class="chap-btn" data-jump="14">04 研究方法</button>
+        <button class="chap-btn" data-jump="17">05 研究設計</button>
+        <button class="chap-btn" data-jump="21">06 倫理與貢獻</button>
+      </nav>
+
+      <div class="toolbar-actions">
+        <button class="icon-btn" id="timerBtn" title="點擊開始/暫停口試計時；雙擊歸零">
+          ⏱ <span class="timer-display" id="timerText">00:00</span>
+        </button>
+        <button class="icon-btn" id="overviewBtn" title="檢視全 24 頁總覽 (G)">
+          ⊞ <span class="hide-sm">總覽</span>
+        </button>
+        <button class="icon-btn" id="themeBtn" title="切換淺色/深色模式 (T)">
+          ◐ <span class="hide-sm">主題</span>
+        </button>
+        <button class="icon-btn" id="zenBtn" title="純淨簡報模式 (H)">
+          ⛶ <span class="hide-sm">純淨</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Stage -->
+    <main class="stage-wrapper">
+      <div class="slide-deck" id="slideDeck">
+
+        <!-- SLIDE 1: 封面 -->
+        <section class="slide cover-slide active" data-slide="1" data-chap="封面" data-title="論文計畫口試封面">
+          <div class="cover-emblem">
+            <span>🎓</span>
+            <span>國防大學政治作戰學院新聞學系新聞研究所　碩士學位論文計畫口試</span>
+          </div>
+
+          <div class="cover-hero">
+            <h1 class="cover-main-title">
+              吃播怎麼播？如何看？<br />
+              <span class="highlight">軍人解讀吃播初探</span>
+            </h1>
+            <p class="cover-en-title">
+              How to Broadcast and How to Watch? A Preliminary Study on Military Personnel’s Interpretation of Mukbang
+            </p>
+            <div class="cover-meta-grid">
+              <div class="meta-item">
+                <label>研究生</label>
+                <strong>許曜年</strong>
+              </div>
+              <div class="meta-item">
+                <label>指導教授</label>
+                <strong>謝奇任 教授</strong>
+              </div>
+              <div class="meta-item">
+                <label>口試日期</label>
+                <strong>中華民國 115 年 11 月</strong>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+            <span style="font-size:13px;color:var(--text-muted);">提示：使用鍵盤 <kbd>←</kbd> <kbd>→</kbd> 換頁、按 <kbd>G</kbd> 開啟全頁導覽、點擊卡片可互動檢視</span>
+            <button class="nav-btn primary" onclick="goToSlide(2)">開始報告 →</button>
+          </div>
+        </section>
+
+        <!-- SLIDE 2: 簡報大綱 -->
+        <section class="slide" data-slide="2" data-chap="大綱" data-title="簡報大綱：六個部分">
+          <div class="slide-header">
+            <div>
+              <div class="slide-kicker">簡報大綱</div>
+              <h2 class="slide-title">今天報告的六個部分</h2>
+              <p class="slide-subtitle">點擊任一張章節卡片可直接跳轉至該部分</p>
+            </div>
+            <span class="tag navy">共 24 頁</span>
+          </div>
+          <div class="slide-body" style="justify-content:center;">
+            <div class="grid-2">
+              <button class="outline-card" onclick="goToSlide(3)">
+                <div class="outline-num">01</div>
+                <div>
+                  <h3>研究背景與動機</h3>
+                  <p>吃播是什麼？為什麼關注軍人？</p>
+                </div>
+              </button>
+              <button class="outline-card" onclick="goToSlide(8)">
+                <div class="outline-num">02</div>
+                <div>
+                  <h3>研究目的與問題</h3>
+                  <p>三個目的、兩個研究問題</p>
+                </div>
+              </button>
+              <button class="outline-card" onclick="goToSlide(10)">
+                <div class="outline-num">03</div>
+                <div>
+                  <h3>文獻探討</h3>
+                  <p>三個學術社群、媒介化理論、分析方法</p>
+                </div>
+              </button>
+              <button class="outline-card" onclick="goToSlide(14)">
+                <div class="outline-num">04</div>
+                <div>
+                  <h3>研究方法</h3>
+                  <p>時間流分析法＋半結構式深度訪談</p>
+                </div>
+              </button>
+              <button class="outline-card" onclick="goToSlide(17)">
+                <div class="outline-num">05</div>
+                <div>
+                  <h3>研究設計</h3>
+                  <p>4個節目12支影片、9位受訪軍官</p>
+                </div>
+              </button>
+              <button class="outline-card" onclick="goToSlide(21)">
+                <div class="outline-num">06</div>
+                <div>
+                  <h3>研究倫理與預期貢獻</h3>
+                  <p>如何保護受訪者、研究的價值</p>
+                </div>
+              </button>
+            </div>
+          </div>
+          <div class="slide-footer">
+            <span>吃播怎麼播？如何看？軍人解讀吃播初探</span>
+            <span class="page-badge">2 / 24</span>
+          </div>
+        </section>
+
+        <!-- SLIDE 3: 吃播是什麼 -->
+        <section class="slide" data-slide="3" data-chap="01 背景與動機" data-title="吃播（Mukbang）是什麼？">
+          <div class="slide-header">
+            <div>
+              <div class="slide-kicker">第一章　研究背景</div>
+              <h2 class="slide-title">吃播（Mukbang）是什麼？</h2>
+            </div>
+            <span class="tag amber">核心定義與類型</span>
+          </div>
+          <div class="slide-body">
+            <div class="grid-2">
+              <div class="card" style="background:var(--bg-navy-soft);border-color:var(--border-strong);">
+                <div class="tag navy" style="margin-bottom:8px;">一句話說明</div>
+                <p style="font-family:var(--font-serif);font-size:22px;font-weight:700;color:var(--navy);line-height:1.4;">
+                  把鏡頭從「食物」轉向「正在吃的人」
+                </p>
+              </div>
+              <div class="card">
+                <div class="tag amber" style="margin-bottom:8px;">名稱由來</div>
+                <p style="font-size:15.5px;color:var(--text-main);">
+                  韓文「<strong>먹는 방송</strong>」：吃＋放送，英文音譯為 <strong>Mukbang</strong>（王艷玲等，2020）
+                </p>
+              </div>
+            </div>
+
+            <div>
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+                <strong style="font-size:15px;color:var(--navy);">樣貌多元（點擊切換聚焦）</strong>
+                <span style="font-size:12.5px;color:var(--text-muted);">依張亞亘（2018）的文本特色分類</span>
+              </div>
+              <div class="grid-3" id="mukbangTypes">
+                <div class="card interactive selected" onclick="selectGroupCard(this, 'mukbangTypes')">
+                  <div style="font-size:24px;margin-bottom:6px;">🍜</div>
+                  <h3 style="font-size:17px;color:var(--navy);margin-bottom:6px;">大胃王</h3>
+                  <p style="font-size:14px;color:var(--text-secondary);">驚人食量與身材反差</p>
+                </div>
+                <div class="card interactive" onclick="selectGroupCard(this, 'mukbangTypes')">
+                  <div style="font-size:24px;margin-bottom:6px;">🎧</div>
+                  <h3 style="font-size:17px;color:var(--navy);margin-bottom:6px;">ASMR</h3>
+                  <p style="font-size:14px;color:var(--text-secondary);">放大的咀嚼聲</p>
+                </div>
+                <div class="card interactive" onclick="selectGroupCard(this, 'mukbangTypes')">
+                  <div style="font-size:24px;margin-bottom:6px;">💬</div>
+                  <h3 style="font-size:17px;color:var(--navy);margin-bottom:6px;">個人特質</h3>
+                  <p style="font-size:14px;color:var(--text-secondary);">聊天、開箱與評測</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="callout" style="margin-top:auto;">
+              <strong>分類補充：</strong>以上依張亞亘（2018）的文本特色分類；學者另有依內容主題、敘事風格、主播形象等標準的分類（詳見第二章）。
+            </div>
+          </div>
+          <div class="slide-footer">
+            <span>吃播怎麼播？如何看？軍人解讀吃播初探</span>
+            <span class="page-badge">3 / 24</span>
+          </div>
+        </section>
+
+        <!-- SLIDE 4: 台灣美食影音快速成長 -->
+        <section class="slide" data-slide="4" data-chap="01 背景與動機" data-title="台灣美食影音快速成長">
+          <div class="slide-header">
+            <div>
+              <div class="slide-kicker">第一章　研究背景</div>
+              <h2 class="slide-title">台灣美食影音快速成長</h2>
+            </div>
+            <span class="tag amber">台灣市場規模</span>
+          </div>
+          <div class="slide-body">
+            <div class="grid-3">
+              <div class="card stat-card">
+                <div>
+                  <div class="stat-year">2017 → 2019 年</div>
+                  <div class="stat-number">3 倍以上</div>
+                </div>
+                <p class="stat-desc">10萬訂閱以上的美食頻道數量成長（Anny，2019）</p>
+              </div>
+              <div class="card stat-card">
+                <div>
+                  <div class="stat-year">2024 年</div>
+                  <div class="stat-number">2,700+</div>
+                </div>
+                <p class="stat-desc">全台與美食相關的 YouTuber 人數（楊千儀，2024）</p>
+              </div>
+              <div class="card stat-card">
+                <div>
+                  <div class="stat-year">2025 年</div>
+                  <div class="stat-number">265萬／180萬</div>
+                </div>
+                <p class="stat-desc">Joeman／千千的訂閱數（黃聖凱，2025）</p>
+              </div>
+            </div>
+
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                <strong style="font-size:14px;color:var(--navy);">2025 年代表創作者訂閱規模對照（黃聖凱，2025）</strong>
+                <span class="tag">單位：訂閱數</span>
+              </div>
+              <div style="display:grid;gap:12px;">
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:4px;">
+                    <strong>Joeman</strong><span style="font-family:var(--font-mono);color:var(--navy);font-weight:700;">265 萬</span>
+                  </div>
+                  <div class="bar-bg"><div class="bar-fill" style="width:100%;"></div></div>
+                </div>
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:4px;">
+                    <strong>千千</strong><span style="font-family:var(--font-mono);color:var(--amber);font-weight:700;">180 萬</span>
+                  </div>
+                  <div class="bar-bg"><div class="bar-fill" style="width:67.9%;"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="callout amber" style="margin-top:auto;">
+              吃播已從小眾的網路現象，成為台灣影音平台上常見的內容類型。
+            </div>
+          </div>
+          <div class="slide-footer">
+            <span>吃播怎麼播？如何看？軍人解讀吃播初探</span>
+            <span class="page-badge">4 / 24</span>
+          </div>
+        </section>
+
+        <!-- SLIDE 5: 吃播的擴散與形式演變 -->
+        <section class="slide" data-slide="5" data-chap="01 背景與動機" data-title="吃播的擴散與形式演變">
+          <div class="slide-header">
+            <div>
+              <div class="slide-kicker">第一章　研究背景</div>
+              <h2 class="slide-title">吃播的擴散與形式演變</h2>
+            </div>
+            <span class="tag navy">跨國擴散 × 載體演變</span>
+          </div>
+          <div class="slide-body">
+            <div>
+              <div style="font-size:13px;font-weight:700;color:var(--text-muted);margin-bottom:6px;">
+                區域擴散歷程（點擊節點聚焦）
+              </div>
+              <div class="timeline-track" id="diffusionTimeline">
+                <div class="timeline-node active" onclick="selectGroupCard(this, 'diffusionTimeline')">
+                  <div class="tl-year">1989</div>
+                  <div class="tl-place">日本</div>
+                  <div class="tl-text">大胃王綜藝《元祖！大食い王決定戦》</div>
+                </div>
+                <div class="timeline-node" onclick="selectGroupCard(this, 'diffusionTimeline')">
+                  <div class="tl-year">2014</div>
+                  <div class="tl-place">韓國</div>
+                  <div class="tl-text">朴舒妍直播吃飯，吃播主大量出現</div>
+                </div>
+                <div class="timeline-node" onclick="selectGroupCard(this, 'diffusionTimeline')">
+                  <div class="tl-year">2014 底</div>
+                  <div class="tl-place">中國</div>
+                  <div class="tl-text">2020年起納入治理</div>
+                </div>
+                <div class="timeline-node" onclick="selectGroupCard(this, 'diffusionTimeline')">
+                  <div class="tl-year">2015</div>
+                  <div class="tl-place">北美</div>
+                  <div class="tl-text">食量爆增、高熱量的在地風格</div>
+                </div>
+                <div class="timeline-node" onclick="selectGroupCard(this, 'diffusionTimeline')">
+                  <div class="tl-year">2017 起</div>
+                  <div class="tl-place">台灣</div>
+                  <div class="tl-text">「大胃王」「吃播」搜尋熱度上升</div>
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top:6px;">
+              <div style="font-size:13px;font-weight:700;color:var(--text-muted);margin-bottom:8px;">
+                內容形式與收看節奏的演變
+              </div>
+              <div class="grid-3">
+                <div class="card">
+                  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+                    <h3 style="font-size:17px;color:var(--navy);">直播</h3>
+                    <span class="tag amber">同步</span>
+                  </div>
+                  <p style="font-size:14px;color:var(--text-secondary);">即時互動、留言與打賞</p>
+                </div>
+                <div class="card">
+                  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+                    <h3 style="font-size:17px;color:var(--navy);">錄播剪輯</h3>
+                    <span class="tag navy">非同步</span>
+                  </div>
+                  <p style="font-size:14px;color:var(--text-secondary);">閒暇不固定，可隨時看（王晨，2020）</p>
+                </div>
+                <div class="card">
+                  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+                    <h3 style="font-size:17px;color:var(--navy);">短影音</h3>
+                    <span class="tag sage">碎片化</span>
+                  </div>
+                  <p style="font-size:14px;color:var(--text-secondary);">數十秒到數分鐘，強化在場感（楊星冉、李靜，2024）</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="slide-footer">
+            <span>吃播怎麼播？如何看？軍人解讀吃播初探</span>
+            <span class="page-badge">5 / 24</span>
+          </div>
+        </section>
+
+        <!-- SLIDE 6: 研究者身處的軍旅情境 -->
+        <section class="slide" data-slide="6" data-chap="01 背景與動機" data-title="研究者身處的軍旅情境">
+          <div class="slide-header">
+            <div>
+              <div class="slide-kicker">第一章　研究動機</div>
+              <h2 class="slide-title">研究者身處的軍旅情境</h2>
+            </div>
+            <span class="tag navy">為什麼關注軍人？</span>
+          </div>
+          <div class="slide-body">
+            <div class="grid-3">
+              <div class="card">
+                <div class="tag navy" style="margin-bottom:10px;">時間維度</div>
+                <h3 style="font-size:18px;color:var(--navy);margin-bottom:8px;">作息受規範</h3>
+                <p style="font-size:14.5px;color:var(--text-secondary);">起床、出操、用餐到就寢都有固定時間，休閒時間零碎</p>
+              </div>
+              <div class="card">
+                <div class="tag navy" style="margin-bottom:10px;">空間維度</div>
+                <h3 style="font-size:18px;color:var(--navy);margin-bottom:8px;">集體生活</h3>
+                <p style="font-size:14.5px;color:var(--text-secondary);">寢室、餐廳、辦公場所與同袍共用，私人空間有限</p>
+              </div>
+              <div class="card">
+                <div class="tag navy" style="margin-bottom:10px;">情緒維度</div>
+                <h3 style="font-size:18px;color:var(--navy);margin-bottom:8px;">不輕易表達情緒</h3>
+                <p style="font-size:14.5px;color:var(--text-secondary);">重視紀律與服從，壓力常放在心裡（李玉嬋、湯發鉅，2023）</p>
+              </div>
+            </div>
+
+            <div class="card" style="background:var(--bg-accent-soft);border-color:var(--amber);margin-top:auto;">
+              <div style="display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap;">
+                <div style="font-size:32px;line-height:1;">📱</div>
+                <div style="flex:1;min-width:220px;">
+                  <h3 style="font-size:18px;color:var(--amber);margin-bottom:6px;">手機成為少數可以自行支配的媒介</h3>
+                  <p style="font-size:15px;color:var(--text-main);">
+                    2013年後逐步開放營區手機、2016年起以 MDM 管制部分功能（呂炯昌，2018）——<strong>下勤後滑一段影片，是常見的放鬆方式。</strong>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="slide-footer">
+            <span>吃播怎麼播？如何看？軍人解讀吃播初探</span>
+            <span class="page-badge">6 / 24</span>
+          </div>
+        </section>
+
+        <!-- SLIDE 7: 既有研究的三個缺口 -->
+        <section class="slide" data-slide="7" data-chap="01 背景與動機" data-title="既有研究的三個缺口">
+          <div class="slide-header">
+            <div>
+              <div class="slide-kicker">第一章　研究動機</div>
+              <h2 class="slide-title">既有研究的三個缺口</h2>
+              <p class="slide-subtitle">點擊缺口卡片查看本研究的對應切入點</p>
+            </div>
+            <span class="tag amber">問題意識</span>
+          </div>
+          <div class="slide-body">
+            <div class="grid-3" id="gapCards">
+              <div class="card interactive selected" onclick="selectGap(0, this)">
+                <div class="outline-num" style="width:fit-content;margin-bottom:12px;">01</div>
+                <h3 style="font-size:19px;color:var(--navy);margin-bottom:8px;">研究對象</h3>
+                <p style="font-size:14.5px;color:var(--text-secondary);">多為一般民眾、都市青年或特定病患，尚未涵蓋軍人。</p>
+              </div>
+              <div class="card interactive" onclick="selectGap(1, this)">
+                <div class="outline-num" style="width:fit-content;margin-bottom:12px;">02</div>
+                <h3 style="font-size:19px;color:var(--navy);margin-bottom:8px;">研究焦點</h3>
+                <p style="font-size:14.5px;color:var(--text-secondary);">多關注觀眾的動機與感受，吃播影片本身如何安排，較少被討論。</p>
+              </div>
+              <div class="card interactive" onclick="selectGap(2, this)">
+                <div class="outline-num" style="width:fit-content;margin-bottom:12px;">03</div>
+                <h3 style="font-size:19px;color:var(--navy);margin-bottom:8px;">理論視角</h3>
+                <p style="font-size:14.5px;color:var(--text-secondary);">既有理論多把吃播當作既定對象，缺少從媒介環境變遷理解吃播的視角。</p>
+              </div>
+            </div>
+
+            <div class="callout sage" id="gapResponseBox" style="margin-top:auto;">
+              <strong>本研究對應（缺口 1 → 研究對象）：</strong>首次把現役軍人納入吃播研究，透過 9 位常備役軍官的半結構式深度訪談，並與一般民眾的觀看動機態樣對照。
+            </div>
+          </div>
+          <div class="slide-footer">
+            <span>吃播怎麼播？如何看？軍人解讀吃播初探</span>
+            <span class="page-badge">7 / 24</span>
+          </div>
+        </section>
+
+        <!-- SLIDE 8: 研究目的 -->
+        <section class="slide" data-slide="8" data-chap="02 目的與問題" data-title="本研究的三個目的">
+          <div class="slide-header">
+            <div>
+              <div class="slide-kicker">第一章　研究目的</div>
+              <h2 class="slide-title">本研究的三個目的</h2>
+            </div>
+            <span class="tag navy">文本端 × 觀看端 × 比較視角</span>
+          </div>
+          <div class="slide-body" style="justify-content:center;">
+            <div style="display:grid;gap:14px;">
+              <div class="card" style="display:flex;align-items:flex-start;gap:16px;">
+                <div class="outline-num">一</div>
+                <div>
+                  <h3 style="font-size:18px;color:var(--navy);margin-bottom:5px;">描繪吃播影片的段落安排，以及「一起吃」的感覺如何被營造</h3>
+                  <p style="font-size:14.5px;color:var(--text-secondary);">主播何時聊天、進食、回應觀眾或置入業配；比較不同類型與長短影片。</p>
+                </div>
+              </div>
+              <div class="card" style="display:flex;align-items:flex-start;gap:16px;">
+                <div class="outline-num">二</div>
+                <div>
+                  <h3 style="font-size:18px;color:var(--navy);margin-bottom:5px;">呈現軍人在軍旅生活中觀看吃播的情境、感受與矛盾</h3>
+                  <p style="font-size:14.5px;color:var(--text-secondary);">從勤務、休閒與人際脈絡出發，描述觀看的情境、感受與矛盾。</p>
+                </div>
+              </div>
+              <div class="card" style="display:flex;align-items:flex-start;gap:16px;">
+                <div class="outline-num">三</div>
+                <div>
+                  <h3 style="font-size:18px;color:var(--navy);margin-bottom:5px;">釐清軍旅情境是否、以及如何形塑軍人的觀看動機</h3>
+                  <p style="font-size:14.5px;color:var(--text-secondary);">以一般民眾的動機為參照，看哪些相同、哪些不同、哪些是新的。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="slide-footer">
+            <span>吃播怎麼播？如何看？軍人解讀吃播初探</span>
+            <span class="page-badge">8 / 24</span>
+          </div>
+        </section>
+
+        <!-- SLIDE 9: 研究問題 -->
+        <section class="slide" data-slide="9" data-chap="02 目的與問題" data-title="核心研究問題（RQ1 & RQ2）">
+          <div class="slide-header">
+            <div>
+              <div class="slide-kicker">第一章　研究問題</div>
+              <h2 class="slide-title">研究問題</h2>
+              <p class="slide-subtitle">點擊研究問題可檢視對應的研究方法與設計頁次</p>
+            </div>
+            <span class="tag amber">雙問題設計</span>
+          </div>
+          <div class="slide-body" style="justify-content:center;">
+            <div class="grid-2" id="rqCards">
+              <div class="card interactive selected" onclick="selectRQ(1, this)" style="padding:24px;">
+                <span class="tag amber" style="margin-bottom:12px;">問題一（RQ1）｜文本端</span>
+                <h3 style="font-family:var(--font-serif);font-size:22px;color:var(--navy);line-height:1.45;margin-bottom:14px;">
+                  吃播節目如何在時間流中，重新呈現共食的經驗？
+                </h3>
+                <button class="icon-btn" onclick="event.stopPropagation(); goToSlide(14);">→ 前往時間流分析法 (p.14)</button>
+              </div>
+              <div class="card interactive" onclick="selectRQ(2, this)" style="padding:24px;">
+                <span class="tag navy" style="margin-bottom:12px;">問題二（RQ2）｜觀看端</span>
+                <h3 style="font-family:var(--font-serif);font-size:22px;color:var(--navy);line-height:1.45;margin-bottom:14px;">
+                  現役軍人如何解讀自身觀看吃播的體驗？其觀看動機與一般民眾的態樣有何差異？
+                </h3>
+                <button class="icon-btn" onclick="event.stopPropagation(); goToSlide(15);">→ 前往半結構式深度訪談 (p.15)</button>
+              </div>
+            </div>
+
+            <div class="callout" id="rqDetailBox">
+              <strong>「時間流」：</strong>影片內各段落依時間排列的順序與節奏。對應「研究目的 一」，以 4 個台灣吃播節目、12 支影片進行時間流分析。
+            </div>
+          </div>
+          <div class="slide-footer">
+            <span>吃播怎麼播？如何看？軍人解讀吃播初探</span>
+            <span class="page-badge">9 / 24</span>
+          </div>
+        </section>
+
+        <!-- SLIDE 10: 三個學術社群 -->
+        <section class="slide" data-slide="10" data-chap="03 文獻探討" data-title="吃播研究的三個學術社群">
+          <div class="slide-header">
+            <div>
+              <div class="slide-kicker">第二章　文獻探討</div>
+              <h2 class="slide-title">吃播研究的三個學術社群</h2>
+            </div>
+            <span class="tag navy">文獻地圖</span>
+          </div>
+          <div class="slide-body">
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th style="width:20%;">學術社群</th>
+                    <th style="width:42%;">研究偏重</th>
+                    <th style="width:38%;">常用方法</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="clickable-row highlight-row" onclick="highlightTableRow(this)">
+                    <td><strong>國際學界</strong></td>
+                    <td>心理與健康：觀看動機、問題性觀看、飲食行為</td>
+                    <td>問卷、實驗、大量影片內容分析、範圍回顧</td>
+                  </tr>
+                  <tr class="clickable-row" onclick="highlightTableRow(this)">
+                    <td><strong>中國大陸學界</strong></td>
+                    <td>受眾心理與文化批判（使用與滿足、景觀社會）</td>
+                    <td>以論述為主，平台以 B 站為主</td>
+                  </tr>
+                  <tr class="clickable-row" onclick="highlightTableRow(this)">
+                    <td><strong>台灣學界</strong></td>
+                    <td>規模較小、跨領域分散</td>
+                    <td>閱聽人訪談、實驗與生理測量、商業問卷</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout amber" style="margin-top:auto;">
+              <strong>三個學術社群的共同點：</strong>研究對象多為一般民眾，尚未涵蓋軍人。
+            </div>
+          </div>
+          <div class="slide-footer">
+            <span>吃播怎麼播？如何看？軍人解讀吃播初探</span>
+            <span class="page-badge">10 / 24</span>
+          </div>
+        </section>
+
+        <!-- SLIDE 11: 媒介化理論 -->
+        <section class="slide" data-slide="11" data-chap="03 文獻探討" data-title="為什麼選擇媒介化理論？">
+          <div class="slide-header">
+            <div>
+              <div class="slide-kicker">第二章　理論視角</div>
+              <h2 class="slide-title">為什麼選擇媒介化理論？</h2>
+            </div>
+            <div class="pill-group" role="tablist">
+              <button class="pill-tab active" onclick="toggleMediatization('compare', this)">概念對照</button>
+              <button class="pill-tab" onclick="toggleMediatization('dims', this)">三大重塑面向</button>
+            </div>
+          </div>
+          <div class="slide-body">
+            <div class="grid-2" id="medCompare">
+              <div class="card">
+                <span class="tag" style="margin-bottom:8px;">中介 mediation</span>
+                <p style="font-size:15.5px;color:var(--text-main);">
+                  透過媒介溝通的「<strong>具體行為</strong>」，例如一則訊息經由手機傳遞。
+                </p>
+              </div>
+              <div class="card" style="border-color:var(--amber);background:var(--bg-accent-soft);">
+                <span class="tag amber" style="margin-bottom:8px;">媒介化 mediatization（本研究視角）</span>
+                <p style="font-size:15.5px;color:var(--text-main);">
+                  媒介如何「<strong>長期改變</strong>」日常的社會與文化實踐（Hjarvard，2013；唐士哲，2014）。
+                </p>
+              </div>
+            </div>
+
+            <div id="medDims">
+              <div style="font-size:13px;font-weight:700;color:var(--text-muted);margin-bottom:8px;">
+                媒介化視角下的三個日常轉變
+              </div>
+              <div class="grid-3">
+                <div class="card">
+                  <div style="font-size:22px;margin-bottom:6px;">🕒</div>
+                  <h3 style="font-size:17px;color:var(--navy);margin-bottom:6px;">時間</h3>
+                  <p style="font-size:14px;color:var(--text-secondary);">收視從固定節目表，轉向隨時可看的個人化使用</p>
+                </div>
+                <div class="card">
+                  <div style="font-size:22px;margin-bottom:6px;">🧭</div>
+                  <h3 style="font-size:17px;color:var(--navy);margin-bottom:6px;">空間</h3>
+                  <p style="font-size:14px;color:var(--text-secondary);">工作與休閒、私人與公眾的界線變模糊</p>
+                </div>
+                <div class="card" style="border-color:var(--navy);">
+                  <div style="font-size:22px;margin-bottom:6px;">🍽️</div>
+                  <h3 style="font-size:17px;color:var(--navy);margin-bottom:6px;">實踐</h3>
+                  <p style="font-size:14px;color:var(--text-secondary);">「一起吃飯」被搬到螢幕上完成：<strong>數位共食</strong></p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="slide-footer">
+            <span>吃播怎麼播？如何看？軍人解讀吃播初探</span>
+            <span class="page-badge">11 / 24</span>
+          </div>
+        </section>
+
+        <!-- SLIDE 12: 為什麼採用時間流分析 -->
+        <section class="slide" data-slide="12" data-chap="03 文獻探討" data-title="為什麼採用時間流分析？">
+          <div class="slide-header">
+            <div>
+              <div class="slide-kicker">第二章　分析方法</div>
+              <h2 class="slide-title">為什麼採用時間流分析？</h2>
+            </div>
+            <span class="tag amber">方法比較</span>
+          </div>
+          <div class="slide-body">
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th style="width:24%;">既有做法</th>
+                    <th style="width:32%;">擅長</th>
+                    <th style="width:44%;">看不到整支影片的時間結構</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="clickable-row" onclick="highlightTableRow(this)">
+                    <td><strong>量化內容分析</strong></td>
+                    <td>描繪整體分布</td>
+                    <td>影片被化約為特徵組合</td>
+                  </tr>
+                  <tr class="clickable-row" onclick="highlightTableRow(this)">
+                    <td><strong>互動與留言分析</strong></td>
+                    <td>呈現觀眾參與</td>
+                    <td>停留在片段或留言區</td>
+                  </tr>
+                  <tr class="clickable-row" onclick="highlightTableRow(this)">
+                    <td><strong>詮釋性文本分析</strong></td>
+                    <td>深入解讀意義</td>
+                    <td>多以整體風格歸納</td>
+                  </tr>
+                  <tr class="clickable-row" onclick="highlightTableRow(this)">
+                    <td><strong>結合閱聽人設計</strong></td>
+                    <td>連結文本與反應</td>
+                    <td>著重觀眾反應</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout amber" style="margin-top:auto;">
+              <strong>時間流分析（Williams，1974/2004）：</strong>源自電視「流」的概念——以時間碼切分段落，看各段落如何先後排列、各占多少時間。<strong>研究問題一要看的是「段落如何排列」，只有時間流分析能保留整支影片並呈現時間結構。</strong>
+            </div>
+          </div>
+          <div class="slide-footer">
+            <span>吃播怎麼播？如何看？軍人解讀吃播初探</span>
+            <span class="page-badge">12 / 24</span>
+          </div>
+        </section>
+
+        <!-- SLIDE 13: 一般觀眾的解讀 -->
+        <section class="slide" data-slide="13" data-chap="03 文獻探討" data-title="一般觀眾怎麼描述看吃播的經驗？">
+          <div class="slide-header">
+            <div>
+              <div class="slide-kicker">第二章　閱聽人的解讀</div>
+              <h2 class="slide-title">一般觀眾怎麼描述看吃播的經驗？</h2>
+            </div>
+            <span class="tag navy">四類觀看經驗</span>
+          </div>
+          <div class="slide-body">
+            <div class="grid-2" id="audienceExpGrid">
+              <div class="card interactive selected" onclick="selectGroupCard(this, 'audienceExpGrid')">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                  <h3 style="font-size:17px;color:var(--navy);">陪伴、共食與社群感</h3>
+                  <span class="tag navy">正向連結</span>
+                </div>
+                <p style="font-size:14.5px;color:var(--text-secondary);">像有人陪自己吃飯；留言區形成社群</p>
+              </div>
+              <div class="card interactive" onclick="selectGroupCard(this, 'audienceExpGrid')">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                  <h3 style="font-size:17px;color:var(--navy);">愉悅、放鬆與好奇</h3>
+                  <span class="tag sage">情緒紓壓</span>
+                </div>
+                <p style="font-size:14.5px;color:var(--text-secondary);">有趣、新奇、紓壓、正向情緒</p>
+              </div>
+              <div class="card interactive" onclick="selectGroupCard(this, 'audienceExpGrid')">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                  <h3 style="font-size:17px;color:var(--navy);">食慾、代償與飲食經驗</h3>
+                  <span class="tag amber">感官代償</span>
+                </div>
+                <p style="font-size:14.5px;color:var(--text-secondary);">彷彿嚐到味道；節食者的代償</p>
+              </div>
+              <div class="card interactive" onclick="selectGroupCard(this, 'audienceExpGrid')">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                  <h3 style="font-size:17px;color:var(--amber);">矛盾、依賴與負面</h3>
+                  <span class="tag" style="background:rgba(200,90,50,0.16);color:var(--amber);">張力與風險</span>
+                </div>
+                <p style="font-size:14.5px;color:var(--text-secondary);">陪伴與孤單交替、越看越宅、難以中斷</p>
+              </div>
+            </div>
+
+            <div class="callout amber" style="margin-top:auto;">
+              同一位觀眾可能同時感到<strong>被陪伴與孤單、放鬆與罪惡</strong>──解讀是矛盾而多層的；<strong>軍人的聲音尚未被聽見。</strong>
+            </div>
+          </div>
+          <div class="slide-footer">
+            <span>吃播怎麼播？如何看？軍人解讀吃播初探</span>
+            <span class="page-badge">13 / 24</span>
+          </div>
+        </section>
+
+        <!-- SLIDE 14: 時間流分析法怎麼做 -->
+        <section class="slide" data-slide="14" data-chap="04 研究方法" data-title="時間流分析法：怎麼做？">
+          <div class="slide-header">
+            <div>
+              <div class="slide-kicker">第三章　第一節</div>
+              <h2 class="slide-title">時間流分析法：怎麼做？</h2>
+            </div>
+            <span class="tag navy">Williams（1974/2004）三層次</span>
+          </div>
+          <div class="slide-body">
+            <div class="grid-3" id="williamsLayers">
+              <div class="card interactive" onclick="selectWilliams('long', this)" style="opacity:0.78;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                  <h3 style="font-size:17px;color:var(--text-secondary);">長程分析</h3>
+                  <span class="tag">不採用</span>
+                </div>
+                <p style="font-size:13.5px;color:var(--text-secondary);margin-bottom:8px;">以頻道間的比較為重點，單位通常是「天」</p>
+                <p style="font-size:12.5px;color:var(--text-muted);border-top:1px dashed var(--border);padding-top:8px;">
+                  吃播不是電視頻道的節目表，分析單位轉為影片內的段落。
+                </p>
+              </div>
+              <div class="card interactive selected" onclick="selectWilliams('mid', this)">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                  <h3 style="font-size:17px;color:var(--navy);">中程分析</h3>
+                  <span class="tag amber">YouTube 長影片</span>
+                </div>
+                <p style="font-size:13.5px;color:var(--text-secondary);margin-bottom:8px;">以「每個節目」為單位，羅列內容的排序組合</p>
+                <p style="font-size:12.5px;color:var(--navy);border-top:1px dashed var(--border);padding-top:8px;font-weight:600;">
+                  千千進食中、小慧就愛吃、那個女生Kiki｜片長 7分08秒至46分01秒，列出每支影片的段落與順序
+                </p>
+              </div>
+              <div class="card interactive" onclick="selectWilliams('close', this)">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                  <h3 style="font-size:17px;color:var(--navy);">近接分析</h3>
+                  <span class="tag sage">Instagram 短影音</span>
+                </div>
+                <p style="font-size:13.5px;color:var(--text-secondary);margin-bottom:8px;">以節目的「某個章節」為單位，詳寫內容、對話與影像，觀察每個轉折</p>
+                <p style="font-size:12.5px;color:var(--sage);border-top:1px dashed var(--border);padding-top:8px;font-weight:600;">
+                  張譯｜片長約 3 分鐘，以鏡頭與動作的轉換為單位，細看整支影片
+                </p>
+              </div>
+            </div>
+
+            <div class="card" style="padding:14px 18px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px;">
+                <strong style="font-size:13.5px;color:var(--navy);" id="tfDemoTitle">時間流段落切分概念示意（中程分析：長影片段落排序與時間比例）</strong>
+                <span style="font-size:12px;color:var(--text-muted);">點擊上方「中程／近接」切換概念示意</span>
+              </div>
+              <div class="timeflow-bar" id="tfDemoBar">
+                <div class="tf-seg" style="flex:1.2;background:#1B324D;">開場聊天</div>
+                <div class="tf-seg" style="flex:3.2;background:#C85A32;">主要進食段落</div>
+                <div class="tf-seg" style="flex:1.5;background:#2F6B57;">回應觀眾／互動</div>
+                <div class="tf-seg" style="flex:1.1;background:#B7791F;">業配／置入</div>
+                <div class="tf-seg" style="flex:1.0;background:#475569;">結尾收束</div>
+              </div>
+            </div>
+
+            <div class="callout" style="margin-top:auto;">
+              <strong>核心觀念：</strong>同樣的畫面出現在開場、高潮或結尾，意義可能不同；<strong>元素的先後、長短與節奏，本身就是文本的一部分。</strong>
+            </div>
+          </div>
+          <div class="slide-footer">
+            <span>吃播怎麼播？如何看？軍人解讀吃播初探</span>
+            <span class="page-badge">14 / 24</span>
+          </div>
+        </section>
+
+        <!-- SLIDE 15: 半結構式深度訪談 -->
+        <section class="slide" data-slide="15" data-chap="04 研究方法" data-title="深度訪談法：為什麼用半結構式？">
+          <div class="slide-header">
+            <div>
+              <div class="slide-kicker">第三章　第二節</div>
+              <h2 class="slide-title">深度訪談法：為什麼用半結構式？</h2>
+            </div>
+            <span class="tag amber">比較 × 深入 × 信任</span>
+          </div>
+          <div class="slide-body">
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th style="width:20%;">訪談類型</th>
+                    <th style="width:36%;">做法</th>
+                    <th style="width:20%;">優點</th>
+                    <th style="width:24%;">限制</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>結構式</td>
+                    <td>固定題目與順序，近似口頭問卷</td>
+                    <td>便於比較</td>
+                    <td>難以追問受訪者的獨特經驗</td>
+                  </tr>
+                  <tr class="highlight-row">
+                    <td>半結構式（本研究）</td>
+                    <td>事先擬定大綱，可依回答調整順序並追問</td>
+                    <td>兼顧比較與深入</td>
+                    <td>需要訪談技巧</td>
+                  </tr>
+                  <tr>
+                    <td>非結構式</td>
+                    <td>不預設題目，由對話自然展開</td>
+                    <td>彈性最大</td>
+                    <td>不易比較，也較耗時</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div>
+              <div style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:8px;">採用半結構式訪談的四個理由</div>
+              <div class="grid-4">
+                <div class="card" style="padding:14px;">
+                  <div class="tag amber" style="margin-bottom:6px;">1. 主觀意義</div>
+                  <p style="font-size:13px;color:var(--text-secondary);">研究問題二關心軍人「如何理解」自己的經驗，需要用自己的話描述</p>
+                </div>
+                <div class="card" style="padding:14px;">
+                  <div class="tag navy" style="margin-bottom:6px;">2. 需要比較</div>
+                  <p style="font-size:13px;color:var(--text-secondary);">要在受訪者之間比較，並與文本分析、一般民眾對照</p>
+                </div>
+                <div class="card" style="padding:14px;">
+                  <div class="tag sage" style="margin-bottom:6px;">3. 可以追問</div>
+                  <p style="font-size:13px;color:var(--text-secondary);">可就矛盾之處追問，並播放節目片段作為引導</p>
+                </div>
+                <div class="card" style="padding:14px;">
+                  <div class="tag" style="margin-bottom:6px;">4. 建立信任</div>
+                  <p style="font-size:13px;color:var(--text-secondary);">軍中重視紀律、不叫苦，彈性互動有助受訪者分享</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="slide-footer">
+            <span>吃播怎麼播？如何看？軍人解讀吃播初探</span>
+            <span class="page-badge">15 / 24</span>
+          </div>
+        </section>
+
+        <!-- SLIDE 16: 研究架構 雙軌設計 -->
+        <section class="slide" data-slide="16" data-chap="04 研究方法" data-title="研究架構：雙軌設計">
+          <div class="slide-header">
+            <div>
+              <div class="slide-kicker">第三章　研究方法</div>
+              <h2 class="slide-title">研究架構：雙軌設計</h2>
+              <p class="slide-subtitle">點擊下方 ①②③ 檢視雙軌之間的三種連結方式</p>
+            </div>
+            <span class="tag navy">文本端 ⇄ 觀看端</span>
+          </div>
+          <div class="slide-body">
+            <!-- Top Theory Umbrella -->
+            <div class="arch-box lit-navy" id="archTheory" style="text-align:center;background:var(--bg-navy-soft);">
+              <strong style="font-size:16px;color:var(--navy);">媒介化理論（敏感化概念）：串連文本端與觀看端</strong>
+            </div>
+
+            <!-- Dual Tracks -->
+            <div class="dual-track-grid">
+              <div class="arch-box" id="archText">
+                <span class="tag amber" style="margin-bottom:8px;">文本端</span>
+                <h3 style="font-size:19px;color:var(--navy);margin-bottom:6px;">時間流分析</h3>
+                <p style="font-size:14px;color:var(--text-secondary);margin-bottom:8px;">4 個吃播節目、12 支影片</p>
+                <div class="tag navy">→ 回答研究問題一</div>
+              </div>
+
+              <div class="arch-box" id="archBridge" style="text-align:center;padding:12px 14px;background:var(--bg-subtle);">
+                <div style="font-size:22px;font-weight:800;color:var(--amber);">⇄</div>
+                <div style="font-size:12.5px;font-weight:700;color:var(--text-main);max-width:120px;">影片片段作為訪談引導</div>
+              </div>
+
+              <div class="arch-box" id="archAudience">
+                <span class="tag sage" style="margin-bottom:8px;">觀看端</span>
+                <h3 style="font-size:19px;color:var(--navy);margin-bottom:6px;">半結構式深度訪談</h3>
+                <p style="font-size:14px;color:var(--text-secondary);margin-bottom:8px;">9 位現役軍官</p>
+                <div class="tag navy">→ 回答研究問題二</div>
+              </div>
+            </div>
+
+            <!-- 3 Linking Modes -->
+            <div style="margin-top:auto;">
+              <div style="font-size:13px;font-weight:700;color:var(--text-muted);margin-bottom:8px;">兩條路用三種方式連在一起（點擊亮顯架構位置）</div>
+              <div class="grid-3" id="archLinkBtns">
+                <div class="card interactive selected" onclick="highlightArch('theory', this)" style="padding:14px;">
+                  <strong style="color:var(--navy);font-size:15px;">① 理論連結</strong>
+                  <p style="font-size:13.5px;color:var(--text-secondary);margin-top:4px;">兩邊都以媒介化理論為框架</p>
+                </div>
+                <div class="card interactive" onclick="highlightArch('procedure', this)" style="padding:14px;">
+                  <strong style="color:var(--amber);font-size:15px;">② 程序連結</strong>
+                  <p style="font-size:13.5px;color:var(--text-secondary);margin-top:4px;">先分析影片，挑出 1 至 2 分鐘的片段，在訪談時播放請受訪者回應</p>
+                </div>
+                <div class="card interactive" onclick="highlightArch('interpret', this)" style="padding:14px;">
+                  <strong style="color:var(--sage);font-size:15px;">③ 詮釋連結</strong>
+                  <p style="font-size:13.5px;color:var(--text-secondary);margin-top:4px;">把訪談結果和影片分析對照，看哪裡呼應、哪裡有落差</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="slide-footer">
+            <span>吃播怎麼播？如何看？軍人解讀吃播初探</span>
+            <span class="page-badge">16 / 24</span>
+          </div>
+        </section>
+
+        <!-- SLIDE 17: 文本樣本 四個台灣吃播節目 -->
+        <section class="slide" data-slide="17" data-chap="05 研究設計" data-title="文本樣本：四個台灣吃播節目">
+          <div class="slide-header">
+            <div>
+              <div class="slide-kicker">第三章　研究設計</div>
+              <h2 class="slide-title">文本樣本：四個台灣吃播節目</h2>
+            </div>
+            <div class="pill-group" id="sampleFilter">
+              <button class="pill-tab active" onclick="filterSamples('all', this)">全部 (4)</button>
+              <button class="pill-tab" onclick="filterSamples('spectacle', this)">奇觀展演 (2)</button>
+              <button class="pill-tab" onclick="filterSamples('persona', this)">個人特質 (2)</button>
+            </div>
+          </div>
+          <div class="slide-body">
+            <div class="data-table-wrap">
+              <table class="data-table" id="sampleTable">
+                <thead>
+                  <tr>
+                    <th>類型</th>
+                    <th>節目</th>
+                    <th>平台</th>
+                    <th style="width:28%;">訂閱／追蹤（2026/11/4）</th>
+                    <th>分析層次</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr data-type="spectacle">
+                    <td><span class="tag amber">奇觀展演</span></td>
+                    <td><strong>千千進食中</strong></td>
+                    <td>YouTube</td>
+                    <td>
+                      <div style="display:flex;align-items:center;gap:10px;">
+                        <span style="min-width:68px;font-family:var(--font-mono);font-weight:700;">約190萬</span>
+                        <div class="bar-bg"><div class="bar-fill" style="width:100%;"></div></div>
+                      </div>
+                    </td>
+                    <td><span class="tag navy">中程分析</span></td>
+                  </tr>
+                  <tr data-type="spectacle">
+                    <td><span class="tag amber">奇觀展演</span></td>
+                    <td><strong>小慧就愛吃</strong></td>
+                    <td>YouTube</td>
+                    <td>
+                      <div style="display:flex;align-items:center;gap:10px;">
+                        <span style="min-width:68px;font-family:var(--font-mono);font-weight:700;">約30.4萬</span>
+                        <div class="bar-bg"><div class="bar-fill" style="width:16%;"></div></div>
+                      </div>
+                    </td>
+                    <td><span class="tag navy">中程分析</span></td>
+                  </tr>
+                  <tr data-type="persona">
+                    <td><span class="tag sage">直播主個人特質</span></td>
+                    <td><strong>那個女生Kiki</strong></td>
+                    <td>YouTube</td>
+                    <td>
+                      <div style="display:flex;align-items:center;gap:10px;">
+                        <span style="min-width:68px;font-family:var(--font-mono);font-weight:700;">約117萬</span>
+                        <div class="bar-bg"><div class="bar-fill sage" style="width:61.6%;"></div></div>
+                      </div>
+                    </td>
+                    <td><span class="tag navy">中程分析</span></td>
+                  </tr>
+                  <tr data-type="persona">
+                    <td><span class="tag sage">直播主個人特質</span></td>
+                    <td><strong>張譯</strong></td>
+                    <td>Instagram 短影音</td>
+                    <td>
+                      <div style="display:flex;align-items:center;gap:10px;">
+                        <span style="min-width:68px;font-family:var(--font-mono);font-weight:700;">約52.9萬</span>
+                        <div class="bar-bg"><div class="bar-fill sage" style="width:27.8%;"></div></div>
+                      </div>
+                    </td>
+                    <td><span class="tag amber">近接分析</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout" style="margin-top:auto;">
+              兩種類型各選兩個節目，可在<strong>類型之間、類型之內</strong>比較；涵蓋 YouTube 長影片與 Instagram 短影音。訂閱數擷取於 2026 年 11 月 4 日。
+            </div>
+          </div>
+          <div class="slide-footer">
+            <span>吃播怎麼播？如何看？軍人解讀吃播初探</span>
+            <span class="page-badge">17 / 24</span>
+          </div>
+        </section>
+
+        <!-- SLIDE 18: 12支影片怎麼選怎麼分析 -->
+        <section class="slide" data-slide="18" data-chap="05 研究設計" data-title="12支影片怎麼選、怎麼分析？">
+          <div class="slide-header">
+            <div>
+              <div class="slide-kicker">第三章　研究設計</div>
+              <h2 class="slide-title">12支影片怎麼選、怎麼分析？</h2>
+            </div>
+            <span class="tag amber">9 支 YouTube ＋ 3 支 IG</span>
+          </div>
+          <div class="slide-body">
+            <div class="grid-2">
+              <div class="card">
+                <div class="tag navy" style="margin-bottom:8px;">每個節目選 3 支（共 12 支影片）</div>
+                <ul style="padding-left:18px;font-size:14.5px;color:var(--text-main);display:grid;gap:6px;">
+                  <li><strong>① 觀看數最高的一支</strong></li>
+                  <li><strong>② 兩支兼顧近期上傳與主題代表性</strong></li>
+                </ul>
+                <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;">
+                  <span class="tag amber">9 支 YouTube（約 3 小時 37 分）</span>
+                  <span class="tag sage">3 支 Instagram（約 9 分）</span>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="tag amber" style="margin-bottom:8px;">三維度分析結構</div>
+                <div style="display:grid;gap:8px;font-size:14.5px;">
+                  <div><strong style="color:var(--navy);">流程：</strong>段落排序與時間比例</div>
+                  <div><strong style="color:var(--navy);">情節：</strong>食物、視聽、互動</div>
+                  <div><strong style="color:var(--navy);">特色：</strong>人設、商業與景觀</div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div style="font-size:13px;font-weight:700;color:var(--text-muted);margin-bottom:8px;">
+                六步驟分析流程（點擊各步驟瀏覽說明）
+              </div>
+              <div class="stepper" id="analysisStepper">
+                <button class="step-btn active" onclick="selectAnalysisStep(0, this)">
+                  <span class="step-num">1</span>
+                  <span class="step-label">預備觀看</span>
+                </button>
+                <button class="step-btn" onclick="selectAnalysisStep(1, this)">
+                  <span class="step-num">2</span>
+                  <span class="step-label">切分段落</span>
+                </button>
+                <button class="step-btn" onclick="selectAnalysisStep(2, this)">
+                  <span class="step-num">3</span>
+                  <span class="step-label">時間流記錄</span>
+                </button>
+                <button class="step-btn" onclick="selectAnalysisStep(3, this)">
+                  <span class="step-num">4</span>
+                  <span class="step-label">三維度整理</span>
+                </button>
+                <button class="step-btn" onclick="selectAnalysisStep(4, this)">
+                  <span class="step-num">5</span>
+                  <span class="step-label">類型比較</span>
+                </button>
+                <button class="step-btn" onclick="selectAnalysisStep(5, this)">
+                  <span class="step-num">6</span>
+                  <span class="step-label">回應與選片</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="callout sage" id="analysisStepDesc" style="margin-top:auto;">
+              <strong>步驟 1｜預備觀看：</strong>完整瀏覽 12 支入選影片（YouTube 9 支、IG 3 支），掌握整體氛圍與敘事節奏。
+            </div>
+          </div>
+          <div class="slide-footer">
+            <span>吃播怎麼播？如何看？軍人解讀吃播初探</span>
+            <span class="page-badge">18 / 24</span>
+          </div>
+        </section>
+
+        <!-- SLIDE 19: 訪談對象與訪談大綱 -->
+        <section class="slide" data-slide="19" data-chap="05 研究設計" data-title="訪談對象與訪談大綱">
+          <div class="slide-header">
+            <div>
+              <div class="slide-kicker">第三章　研究設計</div>
+              <h2 class="slide-title">訪談對象與訪談大綱</h2>
+            </div>
+            <span class="tag navy">9 位常備役軍官｜大綱 A–F</span>
+          </div>
+          <div class="slide-body">
+            <div class="grid-2" style="align-items:stretch;">
+              <!-- Left: Officer Demographics Visual -->
+              <div class="card" style="display:flex;flex-direction:column;gap:12px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <h3 style="font-size:17px;color:var(--navy);">受訪者結構（共 9 位常備役軍官）</h3>
+                  <span class="tag amber">年資 3–18 年</span>
+                </div>
+
+                <!-- Rank visual bars -->
+                <div style="display:grid;gap:7px;font-size:13px;">
+                  <div style="font-weight:700;color:var(--text-muted);">階級分布</div>
+                  <div style="display:grid;grid-template-columns:54px 1fr 28px;align-items:center;gap:8px;">
+                    <span>中尉</span><div class="bar-bg"><div class="bar-fill" style="width:33%;"></div></div><strong>1</strong>
+                  </div>
+                  <div style="display:grid;grid-template-columns:54px 1fr 28px;align-items:center;gap:8px;">
+                    <span>上尉</span><div class="bar-bg"><div class="bar-fill" style="width:100%;"></div></div><strong>3</strong>
+                  </div>
+                  <div style="display:grid;grid-template-columns:54px 1fr 28px;align-items:center;gap:8px;">
+                    <span>少校</span><div class="bar-bg"><div class="bar-fill" style="width:67%;"></div></div><strong>2</strong>
+                  </div>
+                  <div style="display:grid;grid-template-columns:54px 1fr 28px;align-items:center;gap:8px;">
+                    <span>中校</span><div class="bar-bg"><div class="bar-fill" style="width:100%;"></div></div><strong>3</strong>
+                  </div>
+                </div>
+
+                <div style="display:flex;flex-wrap:wrap;gap:8px;padding-top:6px;border-top:1px dashed var(--border);">
+                  <span class="tag navy">兵科：政戰 8 位｜通信 1 位</span>
+                  <span class="tag sage">性別：女 6 位｜男 3 位</span>
+                  <span class="tag amber">條件：近半年每月看吃播 3 次以上</span>
+                </div>
+
+                <p style="font-size:12.5px;color:var(--text-muted);margin-top:auto;">
+                  每位 60 至 90 分鐘、營區外進行；樣本數依「資訊力」（Malterud 等，2016）判斷。
+                </p>
+              </div>
+
+              <!-- Right: Interactive A-F Outline -->
+              <div class="card" style="display:flex;flex-direction:column;gap:8px;">
+                <h3 style="font-size:17px;color:var(--navy);margin-bottom:2px;">半結構式訪談大綱（A–F）</h3>
+                <div class="outline-af-grid" id="interviewOutlineGrid">
+                  <div class="card interactive selected" style="padding:10px 12px;" onclick="selectGroupCard(this, 'interviewOutlineGrid')">
+                    <strong style="color:var(--amber);font-size:13.5px;">A 軍旅工作環境</strong>
+                    <p style="font-size:12.5px;color:var(--text-secondary);margin-top:2px;">作息、壓力與放鬆方式</p>
+                  </div>
+                  <div class="card interactive" style="padding:10px 12px;" onclick="selectGroupCard(this, 'interviewOutlineGrid')">
+                    <strong style="color:var(--amber);font-size:13.5px;">B 手機與媒體</strong>
+                    <p style="font-size:12.5px;color:var(--text-secondary);margin-top:2px;">下勤後的手機使用</p>
+                  </div>
+                  <div class="card interactive" style="padding:10px 12px;" onclick="selectGroupCard(this, 'interviewOutlineGrid')">
+                    <strong style="color:var(--amber);font-size:13.5px;">C 觀看經驗</strong>
+                    <p style="font-size:12.5px;color:var(--text-secondary);margin-top:2px;">動機、情境、偏好與感受</p>
+                  </div>
+                  <div class="card interactive" style="padding:10px 12px;" onclick="selectGroupCard(this, 'interviewOutlineGrid')">
+                    <strong style="color:var(--amber);font-size:13.5px;">D 文本引導</strong>
+                    <p style="font-size:12.5px;color:var(--text-secondary);margin-top:2px;">播放節目片段後提問</p>
+                  </div>
+                  <div class="card interactive" style="padding:10px 12px;" onclick="selectGroupCard(this, 'interviewOutlineGrid')">
+                    <strong style="color:var(--amber);font-size:13.5px;">E 影響與意義</strong>
+                    <p style="font-size:12.5px;color:var(--text-secondary);margin-top:2px;">看完後的變化、與軍中飲食比較</p>
+                  </div>
+                  <div class="card interactive" style="padding:10px 12px;" onclick="selectGroupCard(this, 'interviewOutlineGrid')">
+                    <strong style="color:var(--amber);font-size:13.5px;">F 結束</strong>
+                    <p style="font-size:12.5px;color:var(--text-secondary);margin-top:2px;">補充與建議</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="slide-footer">
+            <span>吃播怎麼播？如何看？軍人解讀吃播初探</span>
+            <span class="page-badge">19 / 24</span>
+          </div>
+        </section>
+
+        <!-- SLIDE 20: 訪談資料怎麼分析 -->
+        <section class="slide" data-slide="20" data-chap="05 研究設計" data-title="訪談資料怎麼分析？">
+          <div class="slide-header">
+            <div>
+              <div class="slide-kicker">第三章　研究設計</div>
+              <h2 class="slide-title">訪談資料怎麼分析？</h2>
+              <p class="slide-subtitle">參考黃士芳（2025）：以媒介化為概念框架，把逐字稿歸入三個層次，並以受訪者的直接引述支持詮釋</p>
+            </div>
+            <span class="tag sage">三層次歸類＋動機比較</span>
+          </div>
+          <div class="slide-body">
+            <div class="grid-3">
+              <div class="card" style="border-top:4px solid var(--navy);">
+                <span class="tag navy" style="margin-bottom:8px;">層次一</span>
+                <h3 style="font-size:18px;color:var(--navy);margin-bottom:8px;">觀看的情境</h3>
+                <p style="font-size:14px;color:var(--text-secondary);">觀看如何嵌入軍人的生活：營內下勤時間與手機管制，以及放假、營外休閒等時刻</p>
+              </div>
+              <div class="card" style="border-top:4px solid var(--amber);">
+                <span class="tag amber" style="margin-bottom:8px;">層次二</span>
+                <h3 style="font-size:18px;color:var(--navy);margin-bottom:8px;">觀看的經驗與感受</h3>
+                <p style="font-size:14px;color:var(--text-secondary);margin-bottom:10px;">如何理解所看的吃播，參照第 13 頁的四類觀看經驗</p>
+                <button class="icon-btn" onclick="goToSlide(13)">↩ 查看第 13 頁四類經驗</button>
+              </div>
+              <div class="card" style="border-top:4px solid var(--sage);">
+                <span class="tag sage" style="margin-bottom:8px;">層次三</span>
+                <h3 style="font-size:18px;color:var(--navy);margin-bottom:8px;">觀看的累積與意義</h3>
+                <p style="font-size:14px;color:var(--text-secondary);">從認識、使用到是否依賴（許鉦揚，2020）</p>
+              </div>
+            </div>
+
+            <div class="card" style="background:var(--bg-navy-soft);border-color:var(--navy);margin-top:auto;">
+              <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+                <div>
+                  <strong style="font-size:16px;color:var(--navy);">動機比較設計</strong>
+                  <p style="font-size:14.5px;color:var(--text-main);margin-top:2px;">
+                    <strong>軍人自述的動機 ⇄ 一般民眾的動機整理</strong>
+                  </p>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <span class="tag navy">檢視：相同動機</span>
+                  <span class="tag amber">檢視：不同動機</span>
+                  <span class="tag sage">檢視：新出現的動機</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="slide-footer">
+            <span>吃播怎麼播？如何看？軍人解讀吃播初探</span>
+            <span class="page-badge">20 / 24</span>
+          </div>
+        </section>
+
+        <!-- SLIDE 21: 研究倫理 -->
+        <section class="slide" data-slide="21" data-chap="06 倫理與貢獻" data-title="研究倫理：如何保護受訪者？">
+          <div class="slide-header">
+            <div>
+              <div class="slide-kicker">第三章　研究倫理</div>
+              <h2 class="slide-title">如何保護受訪者？</h2>
+            </div>
+            <span class="tag sage">六項倫理保護機制</span>
+          </div>
+          <div class="slide-body">
+            <div class="grid-3">
+              <div class="card" style="padding:14px 16px;">
+                <strong style="color:var(--navy);font-size:15.5px;">✓ 審查與許可</strong>
+                <p style="font-size:13.5px;color:var(--text-secondary);margin-top:4px;">送研究倫理審查，並依規定向單位申請許可</p>
+              </div>
+              <div class="card" style="padding:14px 16px;">
+                <strong style="color:var(--navy);font-size:15.5px;">✓ 文本使用</strong>
+                <p style="font-size:13.5px;color:var(--text-secondary);margin-top:4px;">公開影片標示出處；留言隱去帳號</p>
+              </div>
+              <div class="card" style="padding:14px 16px;">
+                <strong style="color:var(--navy);font-size:15.5px;">✓ 知情同意</strong>
+                <p style="font-size:13.5px;color:var(--text-secondary);margin-top:4px;">簽署同意書，可隨時退出、資料銷毀</p>
+              </div>
+              <div class="card" style="padding:14px 16px;">
+                <strong style="color:var(--navy);font-size:15.5px;">✓ 匿名與保密</strong>
+                <p style="font-size:13.5px;color:var(--text-secondary);margin-top:4px;">代碼取代姓名；不蒐集單位與番號</p>
+              </div>
+              <div class="card" style="padding:14px 16px;">
+                <strong style="color:var(--navy);font-size:15.5px;">✓ 風險因應</strong>
+                <p style="font-size:13.5px;color:var(--text-secondary);margin-top:4px;">營區外、非勤務時段；可拒答或中止</p>
+              </div>
+              <div class="card" style="padding:14px 16px;">
+                <strong style="color:var(--navy);font-size:15.5px;">✓ 回饋</strong>
+                <p style="font-size:13.5px;color:var(--text-secondary);margin-top:4px;">回答沒有對錯；結束後提供結果摘要</p>
+              </div>
+            </div>
+
+            <div class="callout amber" style="margin-top:auto;">
+              <strong>研究者反身性：</strong>研究者亦為現役軍人：熟悉軍旅情境有助建立信任，但需保持反思，避免把熟悉的經驗視為理所當然。
+            </div>
+          </div>
+          <div class="slide-footer">
+            <span>吃播怎麼播？如何看？軍人解讀吃播初探</span>
+            <span class="page-badge">21 / 24</span>
+          </div>
+        </section>
+
+        <!-- SLIDE 22: 預期貢獻 -->
+        <section class="slide" data-slide="22" data-chap="06 倫理與貢獻" data-title="預期貢獻：這份研究能帶來什麼？">
+          <div class="slide-header">
+            <div>
+              <div class="slide-kicker">預期貢獻</div>
+              <h2 class="slide-title">這份研究能帶來什麼？</h2>
+            </div>
+            <span class="tag amber">學術價值 × 實務應用</span>
+          </div>
+          <div class="slide-body" style="justify-content:center;">
+            <div class="grid-2">
+              <div class="card" style="padding:24px;border-top:4px solid var(--navy);">
+                <div class="tag navy" style="margin-bottom:12px;">學術上</div>
+                <ul style="padding-left:20px;display:grid;gap:12px;font-size:15.5px;color:var(--text-main);">
+                  <li>首次把<strong>軍人</strong>納入吃播研究</li>
+                  <li>以<strong>時間流</strong>檢視新平台上的吃播文本</li>
+                  <li>以<strong>媒介化視角</strong>理解「被動、感官取向」的媒介觀看</li>
+                </ul>
+              </div>
+              <div class="card" style="padding:24px;border-top:4px solid var(--amber);">
+                <div class="tag amber" style="margin-bottom:12px;">實務上</div>
+                <ul style="padding-left:20px;display:grid;gap:12px;font-size:15.5px;color:var(--text-main);">
+                  <li>了解官兵在正式輔導之外的放鬆方式</li>
+                  <li>作為單位規劃休閒、宣導健康飲食與媒介素養的參考</li>
+                  <li>為後續更大樣本或不同軍種的研究奠基</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="slide-footer">
+            <span>吃播怎麼播？如何看？軍人解讀吃播初探</span>
+            <span class="page-badge">22 / 24</span>
+          </div>
+        </section>
+
+        <!-- SLIDE 23: 下一步 -->
+        <section class="slide" data-slide="23" data-chap="06 倫理與貢獻" data-title="下一步：研究進度與後續工作">
+          <div class="slide-header">
+            <div>
+              <div class="slide-kicker">下一步</div>
+              <h2 class="slide-title">研究進度與後續工作</h2>
+            </div>
+            <span class="tag sage">階段進度 50%</span>
+          </div>
+          <div class="slide-body" style="justify-content:center;">
+            <div class="card" style="padding:14px 20px;">
+              <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:6px;">
+                <span style="color:var(--sage);">已完成階段：計畫書與前置設計</span>
+                <span style="color:var(--amber);">接下來：倫理審查 → 實證執行 → 完稿</span>
+              </div>
+              <div class="bar-bg" style="height:12px;"><div class="bar-fill sage" style="width:50%;"></div></div>
+            </div>
+
+            <div class="grid-2">
+              <div class="card" style="background:var(--bg-sage-soft);border-color:var(--sage);padding:22px;">
+                <div class="tag sage" style="margin-bottom:12px;">✓ 已完成</div>
+                <ul style="list-style:none;display:grid;gap:10px;font-size:15.5px;color:var(--text-main);">
+                  <li>● 第一至三章撰寫</li>
+                  <li>● 4 個節目、12 支影片選樣</li>
+                  <li>● 訪談大綱與同意書</li>
+                </ul>
+              </div>
+              <div class="card" style="background:var(--bg-accent-soft);border-color:var(--amber);padding:22px;">
+                <div class="tag amber" style="margin-bottom:12px;">➜ 接下來</div>
+                <ul style="list-style:none;display:grid;gap:10px;font-size:15.5px;color:var(--text-main);">
+                  <li>○ 送研究倫理審查、申請單位許可</li>
+                  <li>○ 進行時間流分析，挑選訪談片段</li>
+                  <li>○ 進行訪談並分析，撰寫第四、五章</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="slide-footer">
+            <span>吃播怎麼播？如何看？軍人解讀吃播初探</span>
+            <span class="page-badge">23 / 24</span>
+          </div>
+        </section>
+
+        <!-- SLIDE 24: 結尾頁 -->
+        <section class="slide cover-slide" data-slide="24" data-chap="06 倫理與貢獻" data-title="敬請指導（Q&A 快速跳轉）">
+          <div class="cover-emblem">
+            <span>🙏</span>
+            <span>碩士學位論文計畫口試　報告完畢</span>
+          </div>
+
+          <div class="cover-hero" style="text-align:center;margin:auto;">
+            <p style="font-size:16px;color:var(--amber);font-weight:700;letter-spacing:0.12em;margin-bottom:10px;">
+              吃播怎麼播？如何看？軍人解讀吃播初探
+            </p>
+            <h2 class="cover-main-title" style="font-size:clamp(38px, 5vw, 60px);margin-bottom:20px;">
+              敬請指導
+            </h2>
+            <p style="font-size:18px;color:var(--navy);font-weight:700;margin-bottom:28px;">
+              研究生　許曜年　｜　指導教授　謝奇任 教授
+            </p>
+
+            <!-- Q&A Quick Jump Bar -->
+            <div class="card" style="max-width:780px;margin:0 auto;text-align:left;">
+              <div style="font-size:12.5px;font-weight:700;color:var(--text-muted);margin-bottom:10px;">
+                委員提問快速跳轉（Q&A 輔助捷徑）
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                <button class="icon-btn" onclick="goToSlide(9)">研究問題 (p.9)</button>
+                <button class="icon-btn" onclick="goToSlide(11)">媒介化理論 (p.11)</button>
+                <button class="icon-btn" onclick="goToSlide(14)">時間流分析 (p.14)</button>
+                <button class="icon-btn" onclick="goToSlide(16)">雙軌架構 (p.16)</button>
+                <button class="icon-btn" onclick="goToSlide(17)">四個節目樣本 (p.17)</button>
+                <button class="icon-btn" onclick="goToSlide(19)">受訪者與大綱 (p.19)</button>
+                <button class="icon-btn" onclick="goToSlide(21)">研究倫理 (p.21)</button>
+                <button class="icon-btn" onclick="goToSlide(1)">↺ 回到封面</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide-footer" style="border-top:none;">
+            <span>吃播怎麼播？如何看？軍人解讀吃播初探</span>
+            <span class="page-badge">24 / 24</span>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Bottom Bar -->
+    <footer class="bottombar">
+      <div class="kbd-hint">
+        <kbd>←</kbd><kbd>→</kbd> 換頁 · <kbd>G</kbd> 總覽 · <kbd>T</kbd> 主題 · <kbd>H</kbd> 純淨
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-track" id="progressTrack" title="點擊進度條快速跳頁">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <span style="font-family:var(--font-mono);font-size:13px;font-weight:700;color:var(--navy);min-width:54px;text-align:right;" id="counterText">1 / 24</span>
+      </div>
+
+      <div class="nav-controls">
+        <button class="nav-btn" id="prevBtn">← 上一頁</button>
+        <button class="nav-btn primary" id="nextBtn">下一頁 →</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Slide Overview Modal -->
+  <div class="modal-backdrop" id="overviewModal" aria-hidden="true">
+    <div class="overview-panel" role="dialog" aria-label="簡報全頁總覽">
+      <div class="overview-head">
+        <div>
+          <strong style="font-size:16px;color:var(--navy);">簡報全頁總覽（24 頁）</strong>
+          <span style="font-size:12.5px;color:var(--text-muted);margin-left:10px;">點擊任一頁面立即跳轉</span>
+        </div>
+        <button class="icon-btn" id="closeOverviewBtn">✕ 關閉 (Esc)</button>
+      </div>
+      <div class="overview-grid" id="overviewGrid"></div>
+    </div>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const totalSlides = slides.length;
+    let currentSlide = 1;
+
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const progressFill = document.getElementById('progressFill');
+    const progressTrack = document.getElementById('progressTrack');
+    const counterText = document.getElementById('counterText');
+    const chapterBtns = Array.from(document.querySelectorAll('.chap-btn'));
+    const overviewModal = document.getElementById('overviewModal');
+    const overviewGrid = document.getElementById('overviewGrid');
+
+    // Chapter page boundaries
+    const chapterRanges = [
+      { start: 1, end: 1, jump: 1 },
+      { start: 2, end: 2, jump: 2 },
+      { start: 3, end: 7, jump: 3 },
+      { start: 8, end: 9, jump: 8 },
+      { start: 10, end: 13, jump: 10 },
+      { start: 14, end: 16, jump: 14 },
+      { start: 17, end: 20, jump: 17 },
+      { start: 21, end: 24, jump: 21 }
+    ];
+
+    function goToSlide(num) {
+      const target = Math.max(1, Math.min(totalSlides, num));
+      currentSlide = target;
+      slides.forEach((s, idx) => {
+        s.classList.toggle('active', idx + 1 === currentSlide);
+        if (idx + 1 === currentSlide) s.scrollTop = 0;
+      });
+      prevBtn.disabled = currentSlide === 1;
+      nextBtn.disabled = currentSlide === totalSlides;
+      progressFill.style.width = `${(currentSlide / totalSlides) * 100}%`;
+      counterText.textContent = `${currentSlide} / ${totalSlides}`;
+
+      const activeRange = chapterRanges.find(r => currentSlide >= r.start && currentSlide <= r.end);
+      chapterBtns.forEach(btn => {
+        btn.classList.toggle('active', activeRange && Number(btn.dataset.jump) === activeRange.jump);
+      });
+
+      // Update overview selection if built
+      document.querySelectorAll('.thumb-card').forEach((card, idx) => {
+        card.classList.toggle('current', idx + 1 === currentSlide);
+      });
+    }
+
+    prevBtn.addEventListener('click', () => goToSlide(currentSlide - 1));
+    nextBtn.addEventListener('click', () => goToSlide(currentSlide + 1));
+    document.getElementById('goHomeBrand').addEventListener('click', () => goToSlide(1));
+
+    chapterBtns.forEach(btn => {
+      btn.addEventListener('click', () => goToSlide(Number(btn.dataset.jump)));
+    });
+
+    progressTrack.addEventListener('click', (e) => {
+      const rect = progressTrack.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      const target = Math.max(1, Math.ceil(ratio * totalSlides));
+      goToSlide(target);
+    });
+
+    // Build overview grid
+    slides.forEach((s, idx) => {
+      const pageNum = idx + 1;
+      const btn = document.createElement('button');
+      btn.className = 'thumb-card' + (pageNum === 1 ? ' current' : '');
+      btn.innerHTML = `
+        <div class="thumb-num">PAGE ${String(pageNum).padStart(2, '0')}</div>
+        <div class="thumb-chap">${s.dataset.chap || ''}</div>
+        <div class="thumb-title">${s.dataset.title || ''}</div>
+      `;
+      btn.addEventListener('click', () => {
+        goToSlide(pageNum);
+        toggleOverview(false);
+      });
+      overviewGrid.appendChild(btn);
+    });
+
+    function toggleOverview(force) {
+      const show = typeof force === 'boolean' ? force : !overviewModal.classList.contains('open');
+      overviewModal.classList.toggle('open', show);
+      overviewModal.setAttribute('aria-hidden', String(!show));
+    }
+
+    document.getElementById('overviewBtn').addEventListener('click', () => toggleOverview(true));
+    document.getElementById('closeOverviewBtn').addEventListener('click', () => toggleOverview(false));
+    overviewModal.addEventListener('click', (e) => {
+      if (e.target === overviewModal) toggleOverview(false);
+    });
+
+    // Theme toggle
+    function toggleTheme() {
+      const html = document.documentElement;
+      const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+    }
+    document.getElementById('themeBtn').addEventListener('click', toggleTheme);
+
+    // Zen mode toggle
+    function toggleZen() {
+      document.body.classList.toggle('zen-mode');
+    }
+    document.getElementById('zenBtn').addEventListener('click', toggleZen);
+    document.getElementById('exitZenBtn').addEventListener('click', toggleZen);
+
+    // Oral defense timer
+    let timerSeconds = 0;
+    let timerInterval = null;
+    const timerBtn = document.getElementById('timerBtn');
+    const timerText = document.getElementById('timerText');
+    function renderTimer() {
+      const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+      const s = String(timerSeconds % 60).padStart(2, '0');
+      timerText.textContent = `${m}:${s}`;
+    }
+    timerBtn.addEventListener('click', () => {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        timerBtn.classList.remove('active');
+      } else {
+        timerBtn.classList.add('active');
+        timerInterval = setInterval(() => {
+          timerSeconds++;
+          renderTimer();
+        }, 1000);
+      }
+    });
+    timerBtn.addEventListener('dblclick', () => {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerSeconds = 0;
+      timerBtn.classList.remove('active');
+      renderTimer();
+    });
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      if (e.key === 'Escape') {
+        if (overviewModal.classList.contains('open')) toggleOverview(false);
+        else if (document.body.classList.contains('zen-mode')) toggleZen();
+        return;
+      }
+      if (overviewModal.classList.contains('open')) return;
+      if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+        e.preventDefault();
+        goToSlide(currentSlide + 1);
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        goToSlide(currentSlide - 1);
+      } else if (e.key === 'Home') {
+        goToSlide(1);
+      } else if (e.key === 'End') {
+        goToSlide(totalSlides);
+      } else if (e.key.toLowerCase() === 'g') {
+        toggleOverview();
+      } else if (e.key.toLowerCase() === 't') {
+        toggleTheme();
+      } else if (e.key.toLowerCase() === 'h') {
+        toggleZen();
+      }
+    });
+
+    // Touch swipe navigation
+    let touchStartX = 0;
+    document.getElementById('slideDeck').addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    document.getElementById('slideDeck').addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(dx) > 55) {
+        if (dx < 0) goToSlide(currentSlide + 1);
+        else goToSlide(currentSlide - 1);
+      }
+    }, { passive: true });
+
+    // --- Per-slide micro-interactions ---
+
+    function selectGroupCard(el, containerId) {
+      const container = document.getElementById(containerId);
+      Array.from(container.children).forEach(c => c.classList.remove('selected', 'active'));
+      el.classList.add('selected', 'active');
+    }
+
+    function highlightTableRow(tr) {
+      const tbody = tr.parentElement;
+      Array.from(tbody.children).forEach(r => r.classList.remove('highlight-row'));
+      tr.classList.add('highlight-row');
+    }
+
+    // Slide 7: Research Gaps
+    const gapResponses = [
+      '<strong>本研究對應（缺口 1 → 研究對象）：</strong>首次把現役軍人納入吃播研究，透過 9 位常備役軍官的半結構式深度訪談，並與一般民眾的觀看動機態樣對照。',
+      '<strong>本研究對應（缺口 2 → 研究焦點）：</strong>納入文本端「時間流分析」，檢視 4 個台灣吃播節目、12 支影片的段落安排，解析「一起吃」的感覺如何被營造。',
+      '<strong>本研究對應（缺口 3 → 理論視角）：</strong>以「媒介化理論」作為敏感化概念，從時間、空間與日常實踐的長期變遷理解數位共食與軍人觀看經驗。'
+    ];
+    function selectGap(idx, el) {
+      selectGroupCard(el, 'gapCards');
+      document.getElementById('gapResponseBox').innerHTML = gapResponses[idx];
+    }
+
+    // Slide 9: RQ detail
+    function selectRQ(num, el) {
+      selectGroupCard(el, 'rqCards');
+      const box = document.getElementById('rqDetailBox');
+      if (num === 1) {
+        box.innerHTML = '<strong>「時間流」：</strong>影片內各段落依時間排列的順序與節奏。對應「研究目的 一」，以 4 個台灣吃播節目、12 支影片進行時間流分析。';
+      } else {
+        box.innerHTML = '<strong>觀看解讀與動機比較：</strong>對應「研究目的 二、三」，透過 9 位現役軍官的半結構式深度訪談，並以一般民眾的觀看動機作為參照，釐清相同、不同與新出現的動機。';
+      }
+    }
+
+    // Slide 11: Mediatization toggle
+    function toggleMediatization(mode, btn) {
+      Array.from(btn.parentElement.children).forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const compare = document.getElementById('medCompare');
+      const dims = document.getElementById('medDims');
+      if (mode === 'compare') {
+        compare.style.opacity = '1';
+        dims.style.opacity = '0.88';
+      } else {
+        compare.style.opacity = '0.68';
+        dims.style.opacity = '1';
+      }
+    }
+
+    // Slide 14: Williams layers & timeflow schematic
+    function selectWilliams(level, el) {
+      selectGroupCard(el, 'williamsLayers');
+      const title = document.getElementById('tfDemoTitle');
+      const bar = document.getElementById('tfDemoBar');
+      if (level === 'long') {
+        title.textContent = '長程分析（本研究不採用：傳統電視以「天」為單位比較頻道節目表）';
+        bar.innerHTML = `
+          <div class="tf-seg" style="flex:1;background:#64748B;">上午節目</div>
+          <div class="tf-seg" style="flex:1;background:#475569;">午間新聞</div>
+          <div class="tf-seg" style="flex:1;background:#334155;">晚間戲劇</div>
+          <div class="tf-seg" style="flex:1;background:#1E293B;">深夜節目（跨頻道／以天計）</div>
+        `;
+      } else if (level === 'mid') {
+        title.textContent = '時間流段落切分概念示意（中程分析：YouTube 長影片段落排序與時間比例）';
+        bar.innerHTML = `
+          <div class="tf-seg" style="flex:1.2;background:#1B324D;">開場聊天</div>
+          <div class="tf-seg" style="flex:3.2;background:#C85A32;">主要進食段落</div>
+          <div class="tf-seg" style="flex:1.5;background:#2F6B57;">回應觀眾／互動</div>
+          <div class="tf-seg" style="flex:1.1;background:#B7791F;">業配／置入</div>
+          <div class="tf-seg" style="flex:1.0;background:#475569;">結尾收束</div>
+        `;
+      } else {
+        title.textContent = '時間流鏡頭切分概念示意（近接分析：IG 短影音約 3 分鐘，細看每個鏡頭與動作轉折）';
+        bar.innerHTML = `
+          <div class="tf-seg" style="flex:0.8;background:#C85A32;">開場特寫</div>
+          <div class="tf-seg" style="flex:1.1;background:#1B324D;">對話／動作</div>
+          <div class="tf-seg" style="flex:1.0;background:#2F6B57;">試吃表情</div>
+          <div class="tf-seg" style="flex:0.9;background:#C85A32;">咀嚼轉折</div>
+          <div class="tf-seg" style="flex:1.0;background:#B7791F;">互動收尾</div>
+        `;
+      }
+    }
+
+    // Slide 16: Dual-track architecture highlight
+    function highlightArch(mode, el) {
+      selectGroupCard(el, 'archLinkBtns');
+      const theory = document.getElementById('archTheory');
+      const text = document.getElementById('archText');
+      const bridge = document.getElementById('archBridge');
+      const aud = document.getElementById('archAudience');
+      [theory, text, bridge, aud].forEach(b => b.classList.remove('lit', 'lit-navy'));
+
+      if (mode === 'theory') {
+        theory.classList.add('lit-navy');
+        text.classList.add('lit-navy');
+        aud.classList.add('lit-navy');
+      } else if (mode === 'procedure') {
+        text.classList.add('lit');
+        bridge.classList.add('lit');
+        aud.classList.add('lit');
+      } else {
+        text.classList.add('lit');
+        aud.classList.add('lit');
+        theory.classList.add('lit-navy');
+      }
+    }
+
+    // Slide 17: Sample filter
+    function filterSamples(type, btn) {
+      Array.from(btn.parentElement.children).forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const rows = document.querySelectorAll('#sampleTable tbody tr');
+      rows.forEach(r => {
+        r.style.display = (type === 'all' || r.dataset.type === type) ? '' : 'none';
+      });
+    }
+
+    // Slide 18: 6-step analysis stepper
+    const analysisSteps = [
+      '<strong>步驟 1｜預備觀看：</strong>完整瀏覽 12 支入選影片（YouTube 9 支約 3 小時 37 分、IG 3 支約 9 分），掌握整體氛圍與節奏。',
+      '<strong>步驟 2｜切分段落：</strong>依時間碼切分長影片之主要段落，或細分短影音之鏡頭與動作轉換。',
+      '<strong>步驟 3｜時間流記錄：</strong>逐段記錄各元素的出現順序、起訖時間與時間占比。',
+      '<strong>步驟 4｜依流程、情節、特色整理：</strong>依「流程（段落排序與時間比例）」、「情節（食物、視聽、互動）」、「特色（人設、商業與景觀）」三個結構系統化整理。',
+      '<strong>步驟 5｜類型比較：</strong>進行奇觀展演 vs. 直播主個人特質的類型間與類型內比較，以及長影片 vs. 短影音之比較。',
+      '<strong>步驟 6｜回應問題一、挑選訪談片段：</strong>綜合時間流結果回答研究問題一，並挑出 1 至 2 分鐘的代表片段作為深度訪談引導素材。'
+    ];
+    function selectAnalysisStep(idx, btn) {
+      Array.from(document.getElementById('analysisStepper').children).forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('analysisStepDesc').innerHTML = analysisSteps[idx];
+    }
+
+    // Initialize
+    goToSlide(1);
+  </script>
+</body>
+</html>
